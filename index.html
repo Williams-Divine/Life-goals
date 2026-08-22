@@ -1407,8 +1407,8 @@ body { min-height: 100vh; padding-bottom: 70px; } /* space for bottom nav */
 // with a new one from Claude. Shown in Settings so you always know
 // which version you're running and when it last changed.
 // ═══════════════════════════════════════════════════════════════════
-const APP_VERSION = '2026.08.13';
-const APP_VERSION_LABEL = 'Fix: service worker offline-screen bug (network timeout + fallback)';
+const APP_VERSION = '2026.08.14';
+const APP_VERSION_LABEL = 'Fix: Category Progress now matches top nav goal count';
 
 const COLOR_KEYS = ['spiritual','self','health','family','career','social','money'];
 
@@ -2646,22 +2646,21 @@ function renderDashboardPage() {
     html += renderDestinyScore();
   }
 
-  // Category progress — scoped to selected month, no separate selector needed
+  // Category progress — uses the SAME pool as the top stats bar (all active
+  // goals + this month's completions), just broken down per category, so the
+  // numbers always add up to match "X/Y goals done this month" up top.
   html += `<div class="cat-progress-panel">
     <div class="heatmap-title" style="margin-bottom:6px">Progress by Category</div>
-    <div class="heatmap-sub" style="margin-bottom:10px">Goals with deadlines or start dates in ${date.toLocaleDateString('en-GB',{month:'long'})}</div>`;
+    <div class="heatmap-sub" style="margin-bottom:10px">How your ${state.goals.length + state.goalHistory.filter(g=>!g.isWeeklyReviewReward && !g.isDestinyBonus && !g.isStreakBonus && !g.isMilestoneReward && g.completedDate>=monthStart && g.completedDate<=monthEnd).length} goals this month are spread across categories</div>`;
 
   state.categories.forEach(cat => {
-    const goalsForMonth = state.goals.filter(g =>
-      g.category === cat.id &&
-      ((g.startDate && g.startDate >= monthStart && g.startDate <= monthEnd) ||
-       (g.deadline && g.deadline >= monthStart && g.deadline <= monthEnd))
-    );
+    // ALL active goals in this category right now (matches top nav's pool)
+    const activeInCat = state.goals.filter(g => g.category === cat.id);
     const completedThisMonth = state.goalHistory.filter(g =>
       g.category === cat.id && g.completedDate >= monthStart && g.completedDate <= monthEnd &&
       !g.isWeeklyReviewReward && !g.isDestinyBonus && !g.isStreakBonus && !g.isMilestoneReward
     );
-    const total = goalsForMonth.length + completedThisMonth.length;
+    const total = activeInCat.length + completedThisMonth.length;
     const done = completedThisMonth.length;
     const pct = total ? Math.round((done/total)*100) : 0;
     if (total === 0) {
