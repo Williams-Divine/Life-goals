@@ -310,6 +310,75 @@ body { min-height: 100vh; padding-bottom: 70px; } /* space for bottom nav */
 .cal-day-num { font-size:12px; font-weight:500; color:var(--ink2); line-height:1; }
 .cal-day.today .cal-day-num { color:var(--accent); font-weight:700; }
 .cal-day.selected { border-color:var(--accent); background:var(--accent-l); }
+
+.day-count-bubble {
+  position: absolute; bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%);
+  background: var(--ink); color: var(--surface); font-size: 12px; font-weight: 700;
+  padding: 3px 9px; border-radius: 8px; white-space: nowrap; z-index: 20;
+  pointer-events: none; box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  animation: bubblePop .12s ease-out;
+}
+.day-count-bubble::after {
+  content: ''; position: absolute; top: 100%; left: 50%; transform: translateX(-50%);
+  border: 5px solid transparent; border-top-color: var(--ink);
+}
+@keyframes bubblePop { from { opacity:0; transform: translateX(-50%) translateY(3px); } to { opacity:1; transform: translateX(-50%) translateY(0); } }
+
+/* ── WEEK-BY-DAY CARDS (This Week pill) ── */
+.week-day-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+  margin-bottom: 12px; overflow: hidden; box-shadow: var(--shadow);
+}
+.week-day-card.is-today { border-color: var(--accent); border-width: 1.5px; }
+.week-day-header {
+  display: flex; align-items: center; gap: 12px; padding: 12px 14px; cursor: pointer;
+}
+.week-day-date-block {
+  width: 42px; height: 42px; border-radius: 10px; background: var(--surface2);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.week-day-date-block.is-today { background: var(--accent); }
+.week-day-date-block.is-today .week-day-num,
+.week-day-date-block.is-today .week-day-dow { color: white; }
+.week-day-num { font-family: var(--serif); font-size: 17px; font-weight: 700; color: var(--ink); line-height: 1.1; }
+.week-day-dow { font-size: 9px; color: var(--ink3); text-transform: uppercase; letter-spacing: .4px; margin-top: 1px; }
+.week-day-title-block { flex: 1; min-width: 0; }
+.week-day-name { font-size: 14.5px; font-weight: 600; color: var(--ink); }
+.week-day-today-tag {
+  font-size: 9.5px; font-weight: 700; color: var(--accent); background: var(--accent-l);
+  padding: 1px 7px; border-radius: 8px; margin-left: 6px; vertical-align: middle;
+}
+.week-day-sub { font-size: 11.5px; color: var(--ink3); margin-top: 2px; }
+.week-day-badge {
+  min-width: 24px; height: 24px; padding: 0 7px; border-radius: 12px;
+  background: var(--accent); color: white; font-size: 12px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.week-day-badge.has-scheduled { background: var(--c-health); }
+.week-day-chevron { color: var(--ink3); font-size: 13px; flex-shrink: 0; width: 14px; text-align: center; }
+.week-day-body { padding: 0 14px 16px; border-top: 1px solid var(--surface2); }
+.week-day-empty { font-size: 13px; color: var(--ink3); font-style: italic; padding: 14px 2px 2px; }
+
+.week-cat-group { padding-top: 14px; }
+.week-cat-group-spaced { margin-top: 4px; border-top: 1px dashed var(--border); }
+.week-cat-header { display: flex; align-items: center; gap: 7px; margin-bottom: 8px; }
+.week-cat-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.week-cat-name { font-size: 11.5px; font-weight: 700; color: var(--ink2); text-transform: uppercase; letter-spacing: .5px; }
+
+.week-goal-card {
+  background: var(--bg); border: 1px solid var(--border); border-radius: 10px;
+  padding: 10px 12px; margin-bottom: 8px;
+}
+.week-goal-card:last-child { margin-bottom: 0; }
+.week-goal-title { font-size: 13.5px; font-weight: 500; color: var(--ink); line-height: 1.4; }
+.week-goal-title.is-done { color: var(--ink3); text-decoration: line-through; }
+.week-goal-tag { font-size: 10.5px; color: var(--c-health); margin-top: 3px; font-weight: 500; }
+.week-action-row { display: flex; align-items: flex-start; gap: 8px; padding: 4px 0; }
+.week-action-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--ink3); flex-shrink: 0; margin-top: 6px; }
+.week-action-text { font-size: 12.5px; color: var(--ink); line-height: 1.5; }
+.week-action-scheduled { color: var(--c-health); font-size: 10px; }
+.week-action-upcoming { color: var(--ink3); font-size: 10px; font-style: italic; }
 .cal-day-badge {
   font-size:9px; font-weight:700; background:var(--accent); color:white;
   border-radius:6px; padding:1px 4px; margin-top:2px; min-width:14px; text-align:center;
@@ -1407,8 +1476,8 @@ body { min-height: 100vh; padding-bottom: 70px; } /* space for bottom nav */
 // with a new one from Claude. Shown in Settings so you always know
 // which version you're running and when it last changed.
 // ═══════════════════════════════════════════════════════════════════
-const APP_VERSION = '2026.08.14';
-const APP_VERSION_LABEL = 'Fix: Category Progress now matches top nav goal count';
+const APP_VERSION = '2026.08.16';
+const APP_VERSION_LABEL = 'Number bubble on activity tap + redesigned This Week hierarchy';
 
 const COLOR_KEYS = ['spiritual','self','health','family','career','social','money'];
 
@@ -2708,7 +2777,7 @@ function renderMonthActivityGrid(year, month, monthStart, monthEnd) {
     const count = state.dailyLog[dKey] || 0;
     const intensity = count === 0 ? '' : count <= maxActivity * 0.25 ? 'l1' : count <= maxActivity * 0.5 ? 'l2' : count <= maxActivity * 0.75 ? 'l3' : 'l4';
     const isToday = dKey === today;
-    html += `<div class="cal-day ${intensity?'has-tasks':''} ${isToday?'today':''}" style="position:relative" title="${count} actions">
+    html += `<div class="cal-day ${intensity?'has-tasks':''} ${isToday?'today':''}" style="position:relative;cursor:pointer" title="${count}" onclick="showDayActivityCount(event,${count})">
       <div class="cal-day-num">${d}</div>
       ${intensity ? `<div class="heatmap-day ${intensity}" style="width:8px;height:8px;position:absolute;bottom:3px;border-radius:2px"></div>` : ''}
     </div>`;
@@ -2989,11 +3058,8 @@ function renderHeatmap() {
     <div class="heatmap-week">${week.map(day => {
       if (day.isFuture) return `<div class="heatmap-day" style="background:transparent"></div>`;
       const lvl = levelFor(day.count);
-      const dateLabel = day.date.toLocaleDateString('en-GB', { weekday:'short', day:'numeric', month:'short' });
-      const actionLabel = day.count ? `${day.count} action${day.count!==1?'s':''} completed` : 'No activity';
-      return `<div class="heatmap-day-wrap">
-        <div class="heatmap-day ${lvl}"></div>
-        <div class="heatmap-tooltip">${actionLabel} · ${dateLabel}</div>
+      return `<div class="heatmap-day-wrap" style="cursor:pointer;position:relative" onclick="showDayActivityCount(event,${day.count})">
+        <div class="heatmap-day ${lvl}" title="${day.count}"></div>
       </div>`;
     }).join('')}</div>
   `).join('')}</div>`;
@@ -4223,32 +4289,48 @@ function renderWeekByDay() {
   const taskMap = getProjectedTaskMap(start, end);
   const today = todayKey();
 
-  const weekLabel = `${new Date(start).toLocaleDateString('en-GB',{day:'numeric',month:'short'})} – ${new Date(end).toLocaleDateString('en-GB',{day:'numeric',month:'short'})}`;
-  let html = `<div style="text-align:center;margin-bottom:14px">
-    <div style="font-size:15px;font-weight:600;font-family:var(--serif)">${weekLabel}</div>
-    <div style="font-size:11px;color:var(--ink3)">Sunday – Saturday</div>
+  const weekLabel = `${new Date(start).toLocaleDateString('en-GB',{day:'numeric',month:'short'})} \u2013 ${new Date(end).toLocaleDateString('en-GB',{day:'numeric',month:'short'})}`;
+  let html = `<div style="text-align:center;margin-bottom:18px">
+    <div style="font-size:16px;font-weight:600;font-family:var(--serif)">${weekLabel}</div>
+    <div style="font-size:11px;color:var(--ink3);margin-top:2px">Sunday \u2013 Saturday</div>
   </div>`;
 
   let cursor = new Date(start);
   const endDate = new Date(end);
   while (cursor <= endDate) {
     const dKey = dateKey(cursor);
-    const dayName = cursor.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'short' });
+    const dayNameShort = cursor.toLocaleDateString('en-GB', { weekday: 'short' });
+    const dayNameFull = cursor.toLocaleDateString('en-GB', { weekday: 'long' });
+    const dayNum = cursor.getDate();
+    const monthShort = cursor.toLocaleDateString('en-GB', { month: 'short' });
     const isToday = dKey === today;
     const isPast = dKey < today;
     const dayData = taskMap[dKey];
     const hasTasks = dayData && dayData.count > 0;
+    const isOpen = isToday || hasTasks; // today and days-with-tasks open by default; empty days collapsed
 
-    html += `<div style="margin-bottom:${hasTasks?'8px':'14px'}">
-      <div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--border);margin-bottom:6px">
-        <div style="font-size:13px;font-weight:600;color:${isToday?'var(--accent)':isPast?'var(--ink3)':'var(--ink)'}">${dayName}${isToday?' · Today':''}</div>
-        ${hasTasks ? `<span style="font-size:11px;font-weight:700;background:${dayData.hasScheduled?'var(--c-health-l)':'var(--accent-l)'};color:${dayData.hasScheduled?'var(--c-health)':'var(--accent)'};padding:2px 8px;border-radius:10px">${dayData.count} task${dayData.count!==1?'s':''}</span>` : ''}
-      </div>`;
+    html += `<div class="week-day-card ${isToday?'is-today':''}">`;
+
+    // Day header — always visible, tappable to expand/collapse
+    html += `<div class="week-day-header" onclick="toggleWeekDay('${dKey}')">
+      <div class="week-day-date-block ${isToday?'is-today':''}">
+        <div class="week-day-num">${dayNum}</div>
+        <div class="week-day-dow">${dayNameShort}</div>
+      </div>
+      <div class="week-day-title-block">
+        <div class="week-day-name">${dayNameFull}${isToday?' <span class=\'week-day-today-tag\'>Today</span>':''}</div>
+        <div class="week-day-sub">${hasTasks ? `${dayData.count} task${dayData.count!==1?'s':''}` : 'Nothing scheduled'}</div>
+      </div>
+      ${hasTasks ? `<div class="week-day-badge ${dayData.hasScheduled?'has-scheduled':''}">${dayData.count}</div>` : ''}
+      <div class="week-day-chevron" id="chev-${dKey}">${isOpen?'\u25be':'\u25b8'}</div>
+    </div>`;
+
+    // Day body — collapsible
+    html += `<div class="week-day-body" id="body-${dKey}" style="display:${isOpen?'block':'none'}">`;
 
     if (!hasTasks) {
-      html += `<div style="font-size:12.5px;color:var(--ink3);padding:4px 0 2px;font-style:italic">Nothing scheduled</div>`;
+      html += `<div class="week-day-empty">Nothing on the calendar for this day.</div>`;
     } else {
-      // Group by CATEGORY (as a real header) then by GOAL underneath it
       const byCat = {};
       dayData.items.forEach(item => {
         const catId = item.goal.category || '_none';
@@ -4259,38 +4341,47 @@ function renderWeekByDay() {
         else byCat[catId].goalMap[gKey].isGoalItself = true;
       });
 
-      Object.values(byCat).forEach(({ cat, goalMap }) => {
-        html += `<div style="display:flex;align-items:center;gap:6px;margin:8px 0 5px;padding-left:2px">
-          <div style="width:7px;height:7px;border-radius:50%;background:${cat?`var(--c-${cat.color})`:'var(--ink3)'}"></div>
-          <div style="font-size:11.5px;font-weight:700;color:var(--ink2);text-transform:uppercase;letter-spacing:.4px">${cat?escapeHtml(cat.name):'Uncategorised'}</div>
-        </div>`;
+      Object.values(byCat).forEach(({ cat, goalMap }, catIdx) => {
+        html += `<div class="week-cat-group ${catIdx>0?'week-cat-group-spaced':''}">
+          <div class="week-cat-header">
+            <div class="week-cat-dot" style="background:${cat?`var(--c-${cat.color})`:'var(--ink3)'}"></div>
+            <div class="week-cat-name">${cat?escapeHtml(cat.name):'Uncategorised'}</div>
+          </div>`;
 
         Object.values(goalMap).forEach(({ goal, actions, isGoalItself }) => {
           if (isGoalItself && !actions.length) {
-            html += `<div style="display:flex;align-items:flex-start;gap:10px;padding:8px 12px;background:var(--surface);border:1px solid var(--border);border-radius:10px;margin-bottom:6px;box-shadow:var(--shadow)">
-              <div style="flex:1;min-width:0">
-                <div style="font-size:13.5px;font-weight:500;color:${goal.done?'var(--ink3)':'var(--ink)'};${goal.done?'text-decoration:line-through':''}">${escapeHtml(goal.title)}</div>
-                ${goal.scheduledId?'<div style="font-size:10.5px;color:var(--c-health);margin-top:2px">🔄 Scheduled</div>':''}
-              </div>
+            html += `<div class="week-goal-card">
+              <div class="week-goal-title ${goal.done?'is-done':''}">${escapeHtml(goal.title)}</div>
+              ${goal.scheduledId?'<div class="week-goal-tag">\ud83d\udd04 Scheduled</div>':''}
             </div>`;
           } else {
-            html += `<div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:8px 12px;margin-bottom:6px;box-shadow:var(--shadow)">
-              <div style="font-size:12px;font-weight:600;color:var(--ink2);margin-bottom:4px">${escapeHtml(goal.title)}</div>`;
+            html += `<div class="week-goal-card">
+              <div class="week-goal-title" style="margin-bottom:6px">${escapeHtml(goal.title)}</div>`;
             actions.forEach(item => {
-              html += `<div style="display:flex;align-items:flex-start;gap:8px;padding:3px 0">
-                <div style="width:6px;height:6px;border-radius:50%;flex-shrink:0;margin-top:5px;background:${cat?`var(--c-${cat.color})`:'var(--ink3)'}"></div>
-                <div style="font-size:12.5px;color:var(--ink)">${escapeHtml(item.actionText)}${item.isScheduled?' <span style="color:var(--c-health);font-size:10px">🔄</span>':''}${item.isProjected?' <i style="color:var(--ink3);font-size:10px">(upcoming)</i>':''}</div>
+              html += `<div class="week-action-row">
+                <div class="week-action-dot"></div>
+                <div class="week-action-text">${escapeHtml(item.actionText)}${item.isScheduled?' <span class="week-action-scheduled">\ud83d\udd04</span>':''}${item.isProjected?' <span class="week-action-upcoming">upcoming</span>':''}</div>
               </div>`;
             });
             html += `</div>`;
           }
         });
+        html += `</div>`;
       });
     }
-    html += `</div>`;
+    html += `</div></div>`; // close week-day-body, week-day-card
     cursor.setDate(cursor.getDate() + 1);
   }
   return html;
+}
+
+function toggleWeekDay(dKey) {
+  const body = document.getElementById('body-' + dKey);
+  const chev = document.getElementById('chev-' + dKey);
+  if (!body) return;
+  const isOpen = body.style.display !== 'none';
+  body.style.display = isOpen ? 'none' : 'block';
+  if (chev) chev.textContent = isOpen ? '\u25b8' : '\u25be';
 }
 
 // ── DATE RANGE CALENDAR — replaces 3/6 months, day popup sits under its own month ──
@@ -6974,6 +7065,22 @@ function closeModal(id) { document.getElementById(id).classList.remove('show'); 
 document.querySelectorAll('.modal-overlay').forEach(ov => {
   ov.addEventListener('click', e => { if (e.target === ov) ov.classList.remove('show'); });
 });
+
+function showDayActivityCount(event, count) {
+  // Remove any existing bubble first
+  const existing = document.getElementById('dayCountBubble');
+  if (existing) existing.remove();
+
+  const box = event.currentTarget;
+  const bubble = document.createElement('div');
+  bubble.id = 'dayCountBubble';
+  bubble.className = 'day-count-bubble';
+  bubble.textContent = count;
+  box.appendChild(bubble);
+
+  // Auto-remove after a couple seconds, or on next tap elsewhere
+  setTimeout(() => { if (bubble.parentNode) bubble.remove(); }, 2000);
+}
 
 function showToast(msg) {
   const t = document.getElementById('toast');
