@@ -1028,6 +1028,13 @@ body { min-height: 100vh; padding-bottom: 70px; } /* space for bottom nav */
 </head>
 <body>
 
+<!-- MONTH RECAP MODAL — celebration + honest review, two pages -->
+<div class="modal-overlay" id="monthRecapOverlay" style="align-items:center">
+  <div class="modal" style="max-width:420px;padding:0;overflow:hidden">
+    <div id="monthRecapContent" style="max-height:82vh;overflow-y:auto;padding:24px 22px"></div>
+  </div>
+</div>
+
 <!-- UPDATE BANNER — shown when service worker detects new code is available -->
 <div id="updateBanner" style="
   display:none; position:fixed; top:0; left:0; right:0; z-index:9999;
@@ -1476,8 +1483,8 @@ body { min-height: 100vh; padding-bottom: 70px; } /* space for bottom nav */
 // with a new one from Claude. Shown in Settings so you always know
 // which version you're running and when it last changed.
 // ═══════════════════════════════════════════════════════════════════
-const APP_VERSION = '2026.08.16';
-const APP_VERSION_LABEL = 'Number bubble on activity tap + redesigned This Week hierarchy';
+const APP_VERSION = '2026.08.17';
+const APP_VERSION_LABEL = 'Month-end recap: celebration page + honest review page';
 
 const COLOR_KEYS = ['spiritual','self','health','family','career','social','money'];
 
@@ -1540,7 +1547,8 @@ const DEFAULT_DATA = {
   nextScheduledId: 1,
   milestones: [], // manually pinned milestones with personal notes
   nextMilestoneId: 1,
-  dismissalLog: {}, // key -> count of dismissed recurring/scheduled items
+  dismissalLog: {},
+  monthRecapsSeen: [], // array of "YYYY-MM" strings already shown as auto-popup // key -> count of dismissed recurring/scheduled items
   journeys: {}, // key: "catId__sgId" -> { levels: [ { id, title, desc, linkedGoalUids[], tier, completedManually, completedDate } ] }
   nextJourneyLevelId: 1,
 };
@@ -1626,6 +1634,7 @@ function backfillUIDs(s) {
   if (!s.milestones) s.milestones = [];
   if (!s.nextMilestoneId) s.nextMilestoneId = 1;
   if (!s.dismissalLog) s.dismissalLog = {};
+  if (!s.monthRecapsSeen) s.monthRecapsSeen = [];
   if (!s.journeys) s.journeys = {};
   if (!s.nextJourneyLevelId) s.nextJourneyLevelId = 1;
   if (s.bestStreakEver === undefined) s.bestStreakEver = 0;
@@ -2670,6 +2679,18 @@ function renderDashboardPage() {
     <button class="cal-nav-btn" onclick="navDashMonth(1)" ${isCurrentMonth?'disabled style="opacity:0.3"':''}>›</button>
   </div>`;
 
+  // Month Recap button — only for past months
+  if (!isCurrentMonth) {
+    const monthKey = `${year}-${String(month+1).padStart(2,'0')}`;
+    html += `<button class="btn btn-primary" style="width:100%;margin-bottom:14px" onclick="openMonthRecap('${monthKey}')">🎉 View ${monthName} Recap</button>`;
+    // Auto-trigger once per past month, the first time it's viewed
+    if (!state.monthRecapsSeen.includes(monthKey)) {
+      setTimeout(() => openMonthRecap(monthKey), 400);
+      state.monthRecapsSeen.push(monthKey);
+      saveState();
+    }
+  }
+
   // Single stats bar — Goals, Actions, Days, Pts on one line
   html += `<div class="dash-stat-bar" style="margin-bottom:${isCurrentMonth ? '8px' : '14px'}">
     <div class="dash-stat-bar-item">
@@ -2793,6 +2814,243 @@ function renderMonthActivityGrid(year, month, monthStart, monthEnd) {
 }
 
 // Full all-time overview page (accessed via button from dashboard)
+// ═══════════════════════════════════════════════════════════════════
+// MONTH RECAP — celebration page + honest review page
+// ═══════════════════════════════════════════════════════════════════
+let monthRecapKey = null;
+let monthRecapPage = 1; // 1 = celebration, 2 = review
+
+function openMonthRecap(monthKey) {
+  monthRecapKey = monthKey;
+  monthRecapPage = 1;
+  renderMonthRecapPage();
+  document.getElementById('monthRecapOverlay').classList.add('show');
+}
+
+function closeMonthRecap() {
+  document.getElementById('monthRecapOverlay').classList.remove('show');
+}
+
+function goToRecapPage(page) {
+  monthRecapPage = page;
+  renderMonthRecapPage();
+}
+
+function renderMonthRecapPage() {
+  const [year, month] = monthRecapKey.split('-').map(Number);
+  const monthDate = new Date(year, month - 1, 1);
+  const monthName = monthDate.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
+  const monthStart = dateKey(monthDate);
+  const monthEnd = dateKey(new Date(year, month, 0));
+
+  const container = document.getElementById('monthRecapContent');
+  if (monthRecapPage === 1) {
+    container.innerHTML = renderRecapCelebration(monthName, monthStart, monthEnd);
+  } else {
+    container.innerHTML = renderRecapReview(monthName, monthStart, monthEnd);
+  }
+}
+
+function renderRecapCelebration(monthName, monthStart, monthEnd) {
+  // Regular goals completed (excludes bonus/reward pseudo-entries, scheduled instances, discards)
+  const regularCompleted = state.goalHistory.filter(g =>
+    !g.isWeeklyReviewReward && !g.isDestinyBonus && !g.isStreakBonus && !g.isMilestoneReward &&
+    !g.discarded && !g.isPenalty && !g.scheduledId &&
+    g.completedDate >= monthStart && g.completedDate <= monthEnd
+  );
+  // Scheduled goal instances completed this month
+  const scheduledCompleted = state.goalHistory.filter(g =>
+    g.scheduledId && !g.isMilestoneReward &&
+    g.completedDate >= monthStart && g.completedDate <= monthEnd
+  );
+  // Milestones hit this month — both scheduled-goal cycles and journey levels/regular milestones
+  const milestonesHit = state.goalHistory.filter(g =>
+    g.isMilestoneReward && g.completedDate >= monthStart && g.completedDate <= monthEnd
+  );
+  const totalPts = [...regularCompleted, ...scheduledCompleted, ...milestonesHit]
+    .reduce((s,g) => s + (g.points||0), 0);
+  const activeDays = Object.keys(state.dailyLog).filter(k => k >= monthStart && k <= monthEnd && state.dailyLog[k] > 0).length;
+
+  // Best category this month (most completions)
+  const catCounts = {};
+  [...regularCompleted, ...scheduledCompleted].forEach(g => {
+    catCounts[g.category] = (catCounts[g.category]||0) + 1;
+  });
+  let bestCatId = null, bestCatCount = 0;
+  Object.entries(catCounts).forEach(([catId, count]) => {
+    if (count > bestCatCount) { bestCatId = catId; bestCatCount = count; }
+  });
+  const bestCat = bestCatId ? state.categories.find(c => c.id === bestCatId) : null;
+
+  const totalCompleted = regularCompleted.length + scheduledCompleted.length;
+
+  let html = `<div style="text-align:center;margin-bottom:20px">
+    <div style="font-size:44px;margin-bottom:6px">🎉</div>
+    <div style="font-family:var(--serif);font-size:20px;font-weight:600">${monthName} Recap</div>
+    <div style="font-size:12.5px;color:var(--ink3);margin-top:2px">Here's what you built this month</div>
+  </div>`;
+
+  html += `<div class="dash-stat-bar" style="margin-bottom:14px">
+    <div class="dash-stat-bar-item"><div class="dash-stat-bar-val">${totalCompleted}</div><div class="dash-stat-bar-label">Completed</div></div>
+    <div class="dash-stat-bar-divider"></div>
+    <div class="dash-stat-bar-item"><div class="dash-stat-bar-val">${milestonesHit.length}</div><div class="dash-stat-bar-label">Milestones</div></div>
+    <div class="dash-stat-bar-divider"></div>
+    <div class="dash-stat-bar-item"><div class="dash-stat-bar-val">${activeDays}</div><div class="dash-stat-bar-label">Active Days</div></div>
+    <div class="dash-stat-bar-divider"></div>
+    <div class="dash-stat-bar-item"><div class="dash-stat-bar-val">⚡${totalPts}</div><div class="dash-stat-bar-label">Pts Earned</div></div>
+  </div>`;
+
+  if (bestCat) {
+    html += `<div style="background:var(--accent-l);border-radius:12px;padding:12px 14px;margin-bottom:14px;text-align:center">
+      <div style="font-size:12.5px;color:var(--ink2)">🏆 Your strongest area this month</div>
+      <div style="font-size:15px;font-weight:600;color:var(--accent);margin-top:2px">${escapeHtml(bestCat.name)} — ${bestCatCount} completed</div>
+    </div>`;
+  }
+
+  if (scheduledCompleted.length > 0) {
+    // Group scheduled completions by title for a clean summary
+    const byTitle = {};
+    scheduledCompleted.forEach(g => { byTitle[g.title] = (byTitle[g.title]||0) + 1; });
+    html += `<div class="heatmap-title" style="font-size:13px;margin-bottom:8px">🔄 Scheduled Goals</div>`;
+    Object.entries(byTitle).forEach(([title, count]) => {
+      html += `<div class="milestone-card" style="padding:10px 12px;margin-bottom:6px">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div style="font-size:13px;color:var(--ink)">${escapeHtml(title)}</div>
+          <div style="font-size:12px;font-weight:700;color:var(--c-health)">×${count}</div>
+        </div>
+      </div>`;
+    });
+  }
+
+  if (milestonesHit.length > 0) {
+    html += `<div class="heatmap-title" style="font-size:13px;margin:14px 0 8px">🏅 Milestones Hit</div>`;
+    milestonesHit.forEach(g => {
+      const cleanTitle = g.title.replace('🏅 ', '');
+      html += `<div class="milestone-card milestone-pinned" style="padding:10px 12px;margin-bottom:6px">
+        <div style="font-size:13px;color:var(--ink)">${escapeHtml(cleanTitle)}</div>
+        <div style="font-size:11px;color:var(--ink3)">+${g.points}pts</div>
+      </div>`;
+    });
+  }
+
+  if (regularCompleted.length > 0) {
+    html += `<div class="heatmap-title" style="font-size:13px;margin:14px 0 8px">✅ Goals Completed</div>`;
+    regularCompleted.slice(0, 8).forEach(g => {
+      html += `<div style="font-size:13px;color:var(--ink);padding:5px 0;border-bottom:1px solid var(--surface2)">${escapeHtml(g.title)}</div>`;
+    });
+    if (regularCompleted.length > 8) {
+      html += `<div style="font-size:11.5px;color:var(--ink3);padding:6px 0">+ ${regularCompleted.length - 8} more</div>`;
+    }
+  }
+
+  if (totalCompleted === 0 && milestonesHit.length === 0) {
+    html += `<div class="empty-state"><div class="icon">🌱</div><p>No completions logged this month — that's alright. Every month doesn't have to be a big one. Check the review page for what to focus on next.</p></div>`;
+  }
+
+  html += `<div style="display:flex;gap:8px;margin-top:18px">
+    <button class="btn btn-ghost" style="flex:1" onclick="closeMonthRecap()">Close</button>
+    <button class="btn btn-primary" style="flex:1" onclick="goToRecapPage(2)">See What to Improve →</button>
+  </div>`;
+
+  return html;
+}
+
+function renderRecapReview(monthName, monthStart, monthEnd) {
+  const today = todayKey();
+
+  // Discarded goals/actions this month (from the dismissal system)
+  const discardedThisMonth = state.goalHistory.filter(g =>
+    g.discarded && g.completedDate >= monthStart && g.completedDate <= monthEnd
+  );
+  // Dismissal penalties incurred this month
+  const penaltiesThisMonth = state.goalHistory.filter(g =>
+    g.isPenalty && g.completedDate >= monthStart && g.completedDate <= monthEnd
+  );
+  const penaltyPts = penaltiesThisMonth.reduce((s,g) => s + Math.abs(g.points||0), 0);
+
+  // Goals/actions still overdue that originally had a deadline within this month (things that slipped)
+  const slippedGoals = state.goals.filter(g =>
+    !g.done && g.deadline && g.deadline >= monthStart && g.deadline <= monthEnd && g.deadline < today
+  );
+  const slippedActions = [];
+  state.goals.forEach(g => {
+    (g.actions||[]).forEach(a => {
+      if (a.recurring && a.occurrences) {
+        const missed = a.occurrences.filter(o => o.date >= monthStart && o.date <= monthEnd && o.date < today && !o.done && !o.discarded);
+        if (missed.length) slippedActions.push({ goal: g, action: a, missedCount: missed.length });
+      } else if (!a.done && a.deadline && a.deadline >= monthStart && a.deadline <= monthEnd && a.deadline < today) {
+        slippedActions.push({ goal: g, action: a, missedCount: 1 });
+      }
+    });
+  });
+
+  // Categories that had zero activity this month
+  const activeCatIds = new Set(
+    state.goalHistory.filter(g => g.completedDate >= monthStart && g.completedDate <= monthEnd).map(g => g.category)
+  );
+  const quietCategories = state.categories.filter(c => !activeCatIds.has(c.id));
+
+  let html = `<div style="text-align:center;margin-bottom:18px">
+    <div style="font-size:36px;margin-bottom:6px">🧭</div>
+    <div style="font-family:var(--serif);font-size:19px;font-weight:600">Where to Improve</div>
+    <div style="font-size:12.5px;color:var(--ink3);margin-top:2px">An honest look at ${monthName} — not to dwell, just to notice</div>
+  </div>`;
+
+  const nothingToReview = !slippedGoals.length && !slippedActions.length && !discardedThisMonth.length && !penaltiesThisMonth.length && !quietCategories.length;
+
+  if (nothingToReview) {
+    html += `<div class="empty-state"><div class="icon">✨</div><p>Nothing stands out here — no slipped deadlines, no dismissals, every area got some attention. Genuinely solid month.</p></div>`;
+  } else {
+    if (slippedGoals.length || slippedActions.length) {
+      const totalSlipped = slippedGoals.length + slippedActions.length;
+      html += `<div class="ask-claude-panel" style="border-left:3px solid var(--danger);margin-bottom:14px">
+        <div class="ask-claude-title" style="color:var(--danger)">⏳ ${totalSlipped} thing${totalSlipped!==1?'s':''} slipped past deadline</div>
+        <div class="ask-claude-desc">Still sitting there, unresolved from this month.</div>
+      </div>`;
+      slippedGoals.slice(0, 5).forEach(g => {
+        html += `<div style="font-size:13px;color:var(--ink);padding:5px 0;border-bottom:1px solid var(--surface2)">${escapeHtml(g.title)}</div>`;
+      });
+      slippedActions.slice(0, 5).forEach(({ goal, action, missedCount }) => {
+        html += `<div style="font-size:13px;color:var(--ink);padding:5px 0;border-bottom:1px solid var(--surface2)">${escapeHtml(action.text)} <span style="color:var(--ink3);font-size:11px">(${escapeHtml(goal.title)}${missedCount>1?` · ${missedCount}× missed`:''})</span></div>`;
+      });
+    }
+
+    if (discardedThisMonth.length) {
+      html += `<div class="ask-claude-panel" style="border-left:3px solid var(--c-social);margin:14px 0">
+        <div class="ask-claude-title" style="color:var(--c-social)">🗑️ ${discardedThisMonth.length} dismissed after missing deadline</div>
+        <div class="ask-claude-desc">Scheduled goals or actions you chose to let go of this month.</div>
+      </div>`;
+      discardedThisMonth.slice(0, 6).forEach(g => {
+        html += `<div style="font-size:13px;color:var(--ink);padding:5px 0;border-bottom:1px solid var(--surface2)">${escapeHtml(g.title.replace('[Discarded] ',''))}</div>`;
+      });
+    }
+
+    if (penaltiesThisMonth.length) {
+      html += `<div class="ask-claude-panel" style="border-left:3px solid var(--danger);margin:14px 0">
+        <div class="ask-claude-title" style="color:var(--danger)">⚠️ -${penaltyPts}pts in dismissal penalties</div>
+        <div class="ask-claude-desc">${penaltiesThisMonth.length} threshold${penaltiesThisMonth.length!==1?'s':''} crossed this month for repeatedly dismissing missed recurring tasks.</div>
+      </div>`;
+    }
+
+    if (quietCategories.length) {
+      html += `<div class="heatmap-title" style="font-size:13px;margin:14px 0 8px">😴 No activity logged in</div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px">`;
+      quietCategories.forEach(c => {
+        html += `<span class="cat-pill" style="cursor:default">${escapeHtml(c.name)}</span>`;
+      });
+      html += `</div>`;
+    }
+  }
+
+  html += `<div style="display:flex;gap:8px;margin-top:18px">
+    <button class="btn btn-ghost" style="flex:1" onclick="goToRecapPage(1)">← Back to Celebration</button>
+    <button class="btn btn-primary" style="flex:1" onclick="closeMonthRecap()">Done</button>
+  </div>`;
+
+  return html;
+}
+
+
 function renderOverviewPage() {
   const totalDone = state.goalHistory.filter(g => !g.isWeeklyReviewReward && !g.isDestinyBonus && !g.isStreakBonus && !g.isMilestoneReward).length;
   const totalActionsDone = Object.values(state.dailyLog).reduce((s,v)=>s+v,0);
