@@ -423,6 +423,51 @@ body { min-height: 100vh; padding-bottom: 70px; } /* space for bottom nav */
 .scheduled-next.soon { color: var(--c-health); }
 .scheduled-next.due { color: var(--done); }
 .scheduled-next.overdue { color: var(--danger); }
+.verdict-row { display:flex; gap:8px; margin-top:4px; }
+.verdict-btn { flex:1; padding:10px 6px; border-radius:10px; border:1px solid var(--border); background:var(--bg); color:var(--ink2); font-size:13px; font-weight:600; cursor:pointer; }
+.verdict-btn.v-full.selected { background:var(--done-l); border-color:var(--done); color:var(--done); }
+.verdict-btn.v-partial.selected { background:var(--c-social-l); border-color:var(--c-social); color:var(--c-social); }
+.verdict-btn.v-none.selected { background:var(--danger-l); border-color:var(--danger); color:var(--danger); }
+.verdict-mini { display:inline-flex; align-items:center; gap:4px; }
+.verdict-chip { width:26px; height:26px; border-radius:50%; border:1px solid var(--border); background:var(--bg); color:var(--ink3); font-size:12px; cursor:pointer; padding:0; }
+.verdict-chip.v-full.selected { background:var(--done); border-color:var(--done); color:#fff; }
+.verdict-chip.v-partial.selected { background:var(--c-social); border-color:var(--c-social); color:#fff; }
+.verdict-chip.v-none.selected { background:var(--danger); border-color:var(--danger); color:#fff; }
+/* ── Priority 0 ── */
+.p0-panel { background: var(--danger-l); border: 1.5px solid var(--danger); border-radius: var(--radius); padding: 12px 14px; margin-bottom: 16px; }
+.p0-title { font-weight: 700; font-size: 14px; color: var(--danger); display: flex; align-items: center; gap: 8px; }
+.p0-count { background: var(--danger); color: #fff; font-size: 11px; padding: 1px 8px; border-radius: 10px; }
+.p0-sub { font-size: 11.5px; color: var(--ink2); margin: 2px 0 8px; }
+.task-row { display: flex; align-items: center; gap: 10px; padding: 6px 0; }
+.p0-panel .task-row { background: var(--surface); border-radius: 10px; padding: 9px 10px; margin-bottom: 6px; }
+.task-ctx { font-size: 11px; color: var(--ink3); margin-top: 2px; }
+.p0-pill { flex-shrink: 0; font-size: 10px; font-weight: 800; letter-spacing: .3px; padding: 3px 8px; border-radius: 10px; border: 1px solid var(--border); background: transparent; color: var(--ink3); cursor: pointer; }
+.p0-pill.on { background: var(--danger); border-color: var(--danger); color: #fff; }
+
+/* ── Week: Cards / Table toggle + timetable ── */
+.view-toggle { display: flex; background: var(--surface2); border-radius: 12px; padding: 3px; margin-bottom: 14px; }
+.view-toggle button { flex: 1; border: none; background: transparent; padding: 8px; border-radius: 10px; font-size: 13px; font-weight: 600; color: var(--ink3); cursor: pointer; }
+.view-toggle button.on { background: var(--surface); color: var(--ink); box-shadow: var(--shadow); }
+.tt-settings { display: flex; gap: 14px; margin-bottom: 8px; font-size: 12px; color: var(--ink2); flex-wrap: wrap; }
+.tt-settings input { margin-left: 4px; padding: 4px 6px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--ink); font-size: 12px; }
+.tt-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); -webkit-overflow-scrolling: touch; }
+.tt-table { border-collapse: separate; border-spacing: 0; table-layout: fixed; }
+.tt-corner, .tt-day { position: sticky; left: 0; z-index: 3; background: var(--surface); width: 58px; min-width: 58px; border-right: 1px solid var(--border); }
+.tt-slot-h { width: 60px; min-width: 60px; font-size: 10px; font-weight: 500; color: var(--ink3); padding: 6px 0 6px 4px; text-align: left; border-bottom: 1px solid var(--border); border-left: 1px dotted var(--border); }
+.tt-slot-h.hr { color: var(--ink); font-weight: 700; border-left: 1px solid var(--border); }
+.tt-day { text-align: center; padding: 4px 2px; border-bottom: 1px solid var(--border); }
+.tt-day .d { font-size: 10px; text-transform: uppercase; color: var(--ink3); letter-spacing: .4px; }
+.tt-day .n { font-family: var(--serif); font-size: 17px; font-weight: 700; color: var(--ink); }
+.tt-day.today { background: var(--accent-l); }
+.tt-day.today .n, .tt-day.today .d { color: var(--accent); }
+.tt-cell { height: 40px; border-bottom: 1px solid var(--surface2); border-left: 1px dotted var(--surface2); }
+.tt-cell.hr { border-left: 1px solid var(--border); }
+.tt-ev { height: 40px; padding: 3px 6px; border-radius: 8px; border-bottom: 2px solid var(--surface); cursor: pointer; vertical-align: top; overflow: clip; }
+.tt-ev-inner { position: sticky; left: 66px; width: fit-content; max-width: 100%; } /* keeps the label visible beside the day column while you scroll a long block */
+.tt-ev-title { font-size: 11.5px; font-weight: 600; color: var(--ink); line-height: 1.2; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.tt-ev-time { font-size: 9.5px; color: var(--ink3); margin-top: 1px; white-space: nowrap; }
+.scheduled-card.is-paused { opacity: .78; border-style: dashed; }
+.paused-badge { display:inline-block; margin-top:5px; font-size:11px; font-weight:700; color:var(--c-social); background:var(--c-social-l); padding:3px 9px; border-radius:8px; }
 .scheduled-instances { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--surface2); }
 .scheduled-instance-row { font-size: 12px; color: var(--ink3); padding: 2px 0; display: flex; justify-content: space-between; }
 .scheduled-instance-row.active { color: var(--ink); font-weight: 500; }
@@ -1122,8 +1167,12 @@ body { min-height: 100vh; padding-bottom: 70px; } /* space for bottom nav */
     </div>
     <div class="field-row">
       <div>
-        <div class="field-label">Time (optional)</div>
-        <input class="field-input" id="f-time" type="time" placeholder="e.g. 09:00">
+        <div class="field-label">From time</div>
+        <input class="field-input" id="f-time" type="time">
+      </div>
+      <div>
+        <div class="field-label">To time</div>
+        <input class="field-input" id="f-time-end" type="time">
       </div>
       <div>
         <div class="field-label">Points (if no actions)</div>
@@ -1375,6 +1424,11 @@ body { min-height: 100vh; padding-bottom: 70px; } /* space for bottom nav */
       </div>
     </div>
 
+    <div class="field-label">⏰ Time (optional)</div>
+    <div class="field-row">
+      <div><div class="field-label" style="font-size:11px">From</div><input class="field-input" id="sc-time" type="time"></div>
+      <div><div class="field-label" style="font-size:11px">To</div><input class="field-input" id="sc-time-end" type="time"></div>
+    </div>
     <div class="modal-actions">
       <button class="btn btn-ghost" onclick="closeModal('scheduledModalOverlay')">Cancel</button>
       <button class="btn btn-primary" onclick="saveScheduledGoal()">Save Schedule</button>
@@ -1397,6 +1451,11 @@ body { min-height: 100vh; padding-bottom: 70px; } /* space for bottom nav */
         <div class="field-label">Points</div>
         <input class="field-input" id="ae-points" type="number" min="0" value="5">
       </div>
+    </div>
+    <div class="field-label">⏰ Time (optional)</div>
+    <div class="field-row">
+      <div><div class="field-label" style="font-size:11px">From</div><input class="field-input" id="ae-time" type="time"></div>
+      <div><div class="field-label" style="font-size:11px">To</div><input class="field-input" id="ae-time-end" type="time"></div>
     </div>
     <div class="modal-actions">
       <button class="btn btn-ghost" onclick="closeModal('actionEditModalOverlay')">Cancel</button>
@@ -1441,6 +1500,11 @@ body { min-height: 100vh; padding-bottom: 70px; } /* space for bottom nav */
       </div>
       <div id="rc-custom-list" style="display:flex;flex-wrap:wrap;gap:6px"></div>
     </div>
+    <div class="field-label">⏰ Time (optional)</div>
+    <div class="field-row">
+      <div><div class="field-label" style="font-size:11px">From</div><input class="field-input" id="rc-time" type="time"></div>
+      <div><div class="field-label" style="font-size:11px">To</div><input class="field-input" id="rc-time-end" type="time"></div>
+    </div>
     <div class="modal-actions">
       <button class="btn btn-ghost" onclick="closeModal('recurModalOverlay')">Cancel</button>
       <button class="btn btn-primary" onclick="saveRecurringAction()">Create Action</button>
@@ -1483,8 +1547,8 @@ body { min-height: 100vh; padding-bottom: 70px; } /* space for bottom nav */
 // with a new one from Claude. Shown in Settings so you always know
 // which version you're running and when it last changed.
 // ═══════════════════════════════════════════════════════════════════
-const APP_VERSION = '2026.08.17';
-const APP_VERSION_LABEL = 'Month-end recap: celebration page + honest review page';
+const APP_VERSION = '2026.11.18';
+const APP_VERSION_LABEL = 'Weekly timetable, From/To times, Priority 0, reminders + calendar export, 80% mid-span fix';
 
 const COLOR_KEYS = ['spiritual','self','health','family','career','social','money'];
 
@@ -1535,6 +1599,9 @@ const DEFAULT_DATA = {
   firstInstalledDate: null,
   locationLog: [],
   weeklyReviews: [],
+  timetable: { start: '06:00', end: '23:00', mode: 'cards' }, // productive hours shown on the weekly table
+  reminders: { enabled: false, leadMin: 30, notified: {} },
+  weeklyDrafts: {}, // weekStart -> {win, hard, change} autosaved before the review is formally saved
   decisionLog: [],
   nextDecisionId: 1,
   affirmations: [],
@@ -1626,6 +1693,8 @@ function backfillUIDs(s) {
   // this baseline fix existed gets its baseline backfilled to its current
   // completion count — so it doesn't suddenly fire for past completions.
   s.scheduledGoals.forEach(sc => {
+    if (sc.active === false && !sc.pausedAt) sc.pausedAt = dateKey(new Date());
+    if (!sc.pausedRanges) sc.pausedRanges = [];
     if (sc.milestoneCount && sc.milestoneBaseline === undefined) {
       const completedSoFar = (s.goalHistory||[]).filter(g => g.scheduledId === sc.id).length;
       sc.milestoneBaseline = completedSoFar;
@@ -1635,6 +1704,9 @@ function backfillUIDs(s) {
   if (!s.nextMilestoneId) s.nextMilestoneId = 1;
   if (!s.dismissalLog) s.dismissalLog = {};
   if (!s.monthRecapsSeen) s.monthRecapsSeen = [];
+  if (!s.weeklyDrafts) s.weeklyDrafts = {};
+  if (!s.timetable) s.timetable = { start: '06:00', end: '23:00', mode: 'cards' };
+  if (!s.reminders) s.reminders = { enabled: false, leadMin: 30, notified: {} };
   if (!s.journeys) s.journeys = {};
   if (!s.nextJourneyLevelId) s.nextJourneyLevelId = 1;
   if (s.bestStreakEver === undefined) s.bestStreakEver = 0;
@@ -1739,6 +1811,7 @@ const GROW_PAGES = [
   { id: 'compass',   label: '🧭 Decision Compass' },
   { id: 'success',   label: '📈 Success Formula' },
   { id: 'legacy',    label: '🌳 Legacy Dashboard' },
+  { id: 'report',    label: '📄 Progress Report' },
 ];
 
 function getBottomNavSection(tab) {
@@ -1827,11 +1900,21 @@ function setTab(id) {
 // ═══════════════════════════════════════════════════════════════════
 // STATS STRIP
 // ═══════════════════════════════════════════════════════════════════
+// ── SCHEDULE PAUSE HELPERS ───────────────────────────────────────
+// A paused schedule doesn't count at all: no new instances, no overdue, no
+// projections, and its live instances are hidden from every count until resume.
+function scheduleOf(g) { return g.scheduledId ? (state.scheduledGoals||[]).find(s => s.id === g.scheduledId) : null; }
+function isGoalSuspended(g) { const sc = scheduleOf(g); return !!(sc && !sc.active); }
+function scDateIsPaused(sc, dKey) {
+  if (sc.pausedAt && dKey >= sc.pausedAt) return true;
+  return (sc.pausedRanges||[]).some(r => dKey >= r.from && dKey <= r.to);
+}
+
 function countOverdue() {
   const today = todayKey();
   let count = 0;
   state.goals.forEach(g => {
-    if (g.done) return;
+    if (g.done || isGoalSuspended(g)) return;
     // Goal-level overdue (has deadline, past, no actions)
     if (g.deadline && g.deadline < today && (!g.actions || !g.actions.length)) count++;
     // Action-level overdue
@@ -1864,7 +1947,7 @@ function renderStats() {
 
   // Total goals relevant to this month: still-active goals (including scheduled
   // instances currently live in state.goals) + what's already been completed this month
-  const activeGoalsCount = state.goals.length;
+  const activeGoalsCount = state.goals.filter(g => !isGoalSuspended(g)).length;
   const totalThisMonth = activeGoalsCount + doneThisMonth;
 
   const overdue = countOverdue();
@@ -1906,6 +1989,7 @@ function renderMain() {
   if (currentTab === 'compass')   { main.innerHTML = renderDecisionCompassPage(); return; }
   if (currentTab === 'success')   { main.innerHTML = renderSuccessFormulaPage(); return; }
   if (currentTab === 'legacy')    { main.innerHTML = renderLegacyDashboardPage(); return; }
+  if (currentTab === 'report')    { main.innerHTML = renderReportPage(); return; }
   if (currentTab === 'future')    { main.innerHTML = renderFuturePage(); return; }
   if (currentTab === 'milestones') { main.innerHTML = renderMilestonesPage(null); return; }
   if (currentTab && currentTab.startsWith('milestones__')) {
@@ -2077,7 +2161,7 @@ function goalCardHTML(g, cat) {
 
   const metaExtras = [
     g.startDate ? `<span class="goal-deadline">🟢 From ${new Date(g.startDate).toLocaleDateString('en-GB',{day:'numeric',month:'short'})}</span>` : '',
-    g.time ? `<span class="goal-deadline">⏰ ${g.time}</span>` : '',
+    g.time ? `<span class="goal-deadline">⏰ ${fmtTimeRange(g.time, g.endTime)}</span>` : '',
     g.isToday && !g.done ? `<span class="goal-deadline soon">📌 Today</span>` : '',
   ].filter(Boolean).join('');
 
@@ -2137,6 +2221,12 @@ function goalCardHTML(g, cat) {
       <input class="quick-add-date" id="quickActionDate-${g.id}" type="date" title="Deadline (optional)">
       <input class="quick-add-date quick-add-pts" id="quickActionPts-${g.id}" type="number" placeholder="pts" min="0" value="5" title="Points">
       <button class="quick-add-save" onclick="addAction(${g.id})" title="Add">+</button>
+    </div>
+    <div class="quick-add-row2" style="margin-top:6px;align-items:center">
+      <span style="font-size:11px;color:var(--ink3)">⏰</span>
+      <input class="quick-add-date" id="quickActionTime-${g.id}" type="time" title="From time (optional)">
+      <span style="font-size:11px;color:var(--ink3)">to</span>
+      <input class="quick-add-date" id="quickActionTimeEnd-${g.id}" type="time" title="To time (optional)">
     </div>
   </div>
   <div style="padding:4px 0 4px 12px">
@@ -2303,6 +2393,7 @@ function showCompletionPopup(g) {
 }
 
 function closeCompletionPopup() {
+  document.getElementById('completionList').style.maxHeight = '';
   document.getElementById('completionOverlay').classList.remove('show');
 }
 
@@ -2375,6 +2466,8 @@ function openActionEdit(goalId, actionId) {
   document.getElementById('ae-text').value = a.text;
   document.getElementById('ae-deadline').value = a.deadline || '';
   document.getElementById('ae-points').value = a.points || 0;
+  document.getElementById('ae-time').value = a.time || '';
+  document.getElementById('ae-time-end').value = a.endTime || '';
   document.getElementById('actionEditModalOverlay').classList.add('show');
   setTimeout(() => document.getElementById('ae-text').focus(), 100);
 }
@@ -2382,11 +2475,14 @@ function openActionEdit(goalId, actionId) {
 function saveActionEdit() {
   const text = document.getElementById('ae-text').value.trim();
   if (!text) { showToast('Please enter action text'); return; }
+  if (timesInvalid(document.getElementById('ae-time').value, document.getElementById('ae-time-end').value)) return;
   const g = state.goals.find(x => x.id === _editingActionGoalId);
   const a = g.actions.find(x => x.id === _editingActionId);
   a.text = text;
   a.deadline = document.getElementById('ae-deadline').value;
   a.points = parseInt(document.getElementById('ae-points').value) || 0;
+  a.time = document.getElementById('ae-time').value;
+  a.endTime = document.getElementById('ae-time-end').value;
   saveState();
   closeModal('actionEditModalOverlay');
   renderMain();
@@ -2407,9 +2503,12 @@ function addAction(goalId) {
   const ptsInput = document.getElementById(`quickActionPts-${goalId}`);
   const text = input.value.trim();
   if (!text) return;
+  const tFrom = (document.getElementById(`quickActionTime-${goalId}`) || {}).value || '';
+  const tTo = (document.getElementById(`quickActionTimeEnd-${goalId}`) || {}).value || '';
+  if (timesInvalid(tFrom, tTo)) return;
   const g = state.goals.find(x => x.id === goalId);
   if (!g.actions) g.actions = [];
-  g.actions.push({ id: state.nextActionId++, uid: newUID(), text, deadline: dateInput.value || '', points: parseInt(ptsInput.value)||0, done: false });
+  g.actions.push({ id: state.nextActionId++, uid: newUID(), text, deadline: dateInput.value || '', points: parseInt(ptsInput.value)||0, done: false, time: tFrom, endTime: tTo });
   expandedGoals.add(goalId);
   saveState();
   renderMain();
@@ -2448,6 +2547,14 @@ function escapeHtml(s) {
 // ═══════════════════════════════════════════════════════════════════
 let editingGoalId = null;
 
+// ── TIME HELPERS ──────────────────────────────────────────────────
+function fmtTimeRange(start, end) { return start ? (end ? `${start}–${end}` : start) : ''; }
+function timesInvalid(start, end) {
+  if (end && !start) { showToast('Add a "From" time before the "To" time'); return true; }
+  if (start && end && end <= start) { showToast('"To" time must be after the "From" time'); return true; }
+  return false;
+}
+
 function openGoalModal(id = null, defaultCat = null) {
   editingGoalId = id;
   const sel = document.getElementById('f-category');
@@ -2463,6 +2570,7 @@ function openGoalModal(id = null, defaultCat = null) {
     document.getElementById('f-start').value = g.startDate || '';
     document.getElementById('f-deadline').value = g.deadline || '';
     document.getElementById('f-time').value = g.time || '';
+    document.getElementById('f-time-end').value = g.endTime || '';
     document.getElementById('f-points').value = g.points || 0;
     document.getElementById('f-today').checked = g.isToday || false;
     document.getElementById('f-milestone').checked = g.isMilestone || false;
@@ -2481,6 +2589,7 @@ function openGoalModal(id = null, defaultCat = null) {
     document.getElementById('f-start').value = '';
     document.getElementById('f-deadline').value = '';
     document.getElementById('f-time').value = '';
+    document.getElementById('f-time-end').value = '';
     document.getElementById('f-points').value = 10;
     document.getElementById('f-today').checked = false;
     document.getElementById('f-milestone').checked = false;
@@ -2510,6 +2619,7 @@ function populateSubgroupSelect(catId, currentSubgroupId = null) {
 function saveGoal() {
   const title = document.getElementById('f-title').value.trim();
   if (!title) { showToast('Please enter a title'); return; }
+  if (timesInvalid(document.getElementById('f-time').value, document.getElementById('f-time-end').value)) return;
   const subgroupVal = document.getElementById('f-subgroup').value;
   const makeScheduled = document.getElementById('f-scheduled').checked;
 
@@ -2540,6 +2650,7 @@ function saveGoal() {
       category: catId,
       subgroup: subgroupVal || undefined,
       interval, unit, firstDue,
+      time: document.getElementById('f-time').value, endTime: document.getElementById('f-time-end').value,
       points: parseInt(document.getElementById('f-points').value) || 5,
       notes: document.getElementById('f-notes').value.trim(),
       actions: templateActions,
@@ -2562,6 +2673,7 @@ function saveGoal() {
     startDate: document.getElementById('f-start').value,
     deadline: document.getElementById('f-deadline').value,
     time: document.getElementById('f-time').value,
+    endTime: document.getElementById('f-time-end').value,
     points: parseInt(document.getElementById('f-points').value) || 0,
     isToday: document.getElementById('f-today').checked,
     isMilestone: document.getElementById('f-milestone').checked,
@@ -3106,7 +3218,7 @@ function setDashboardMonth(monthIdx) { dashboardMonth = monthIdx; renderMain(); 
 function categoryHasTodayOrOverdue(catId) {
   const today = todayKey();
   return state.goals.some(g => {
-    if (g.category !== catId || g.done) return false;
+    if (g.category !== catId || g.done || isGoalSuspended(g)) return false;
     if (isForToday(g)) return true;
     if (g.deadline && g.deadline < today) return true; // overdue goal
     return (g.actions||[]).some(a => {
@@ -3121,7 +3233,7 @@ function computeTodayCompletionPct() {
   let totalItems = 0, doneItems = 0;
 
   state.goals.forEach(g => {
-    if (g.done) return; // already fully completed goals don't count against today
+    if (g.done || isGoalSuspended(g)) return; // completed or paused goals don't count against today
     const relevantToday = isForToday(g);
     const todayActions = (g.actions||[]).filter(a => {
       if (a.recurring && a.occurrences) return a.occurrences.some(o => o.date === today);
@@ -3138,7 +3250,10 @@ function computeTodayCompletionPct() {
         }
       });
     } else if (relevantToday) {
-      totalItems++; if (g.done) doneItems++;
+      // A goal that SPANS several days (e.g. 2nd–4th) isn't "due" until its last day,
+      // so it shouldn't count against today's 80% while it's still mid-window.
+      const isMidSpan = !g.isToday && g.startDate && g.deadline && g.startDate !== g.deadline && g.deadline > today;
+      if (!isMidSpan) { totalItems++; if (g.done) doneItems++; }
     }
   });
 
@@ -4159,11 +4274,17 @@ function renderBlueprintPage() {
     html += `<div class="heatmap-title" style="margin:20px 0 4px">Past Seasons</div>
     <div class="heatmap-sub" style="margin-bottom:12px">Snapshots you've saved over time — see how your vision has evolved.</div>`;
     [...state.blueprintHistory].reverse().forEach(snap => {
+      const filled = BLUEPRINT_FIELDS.filter(f => (snap[f.key] || '').toString().trim());
       html += `<div class="evidence-entry">
-        <div class="evidence-entry-date">${snap.avatarEmoji} ${new Date(snap.savedDate).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}${snap.label?` — ${escapeHtml(snap.label)}`:''}</div>
-        ${snap.statement ? `<div class="evidence-entry-text" style="margin-top:4px"><b>Vision:</b> ${escapeHtml(snap.statement)}</div>` : ''}
-        ${snap.oneYear ? `<div class="evidence-entry-text" style="margin-top:4px"><b>1yr then:</b> ${escapeHtml(snap.oneYear)}</div>` : ''}
-        <div style="margin-top:8px"><button class="history-actions" style="padding:6px 12px;border-radius:8px;border:1px solid var(--accent);background:transparent;color:var(--accent);cursor:pointer;font-size:11.5px" onclick="compareToSeason(${snap.id})">Compare to today</button></div>
+        <div class="evidence-entry-date">${snap.avatarEmoji||''} ${new Date(snap.savedDate).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}${snap.label?` — ${escapeHtml(snap.label)}`:''} <span style="color:var(--ink3);font-weight:400">· ${filled.length} of ${BLUEPRINT_FIELDS.length} sections filled</span></div>
+        <details style="margin-top:6px">
+          <summary style="cursor:pointer;font-size:12px;color:var(--accent);font-weight:600">View everything saved in this season</summary>
+          ${BLUEPRINT_FIELDS.map(f => {
+            const val = (snap[f.key] || '').toString().trim();
+            return `<div class="evidence-entry-text" style="margin-top:8px"><b>${f.label}:</b> ${val ? escapeHtml(val).replace(/\n/g,'<br>') : '<i style="color:var(--ink3)">blank</i>'}</div>`;
+          }).join('')}
+        </details>
+        <div style="margin-top:10px"><button class="history-actions" style="padding:6px 12px;border-radius:8px;border:1px solid var(--accent);background:transparent;color:var(--accent);cursor:pointer;font-size:11.5px" onclick="compareToSeason(${snap.id})">Compare with now / another season</button></div>
       </div>`;
     });
   }
@@ -4191,31 +4312,59 @@ async function snapshotBlueprintSeason() {
   showToast('📸 Season saved — you can compare against it later');
 }
 
-function compareToSeason(snapId) {
+// Every Blueprint section, in one place — so lists, comparisons and reports can
+// never quietly leave one out again.
+const BLUEPRINT_FIELDS = [
+  { key: 'statement', label: 'Vision Statement', from: 'bp' },
+  { key: 'sixMonth',  label: '6-Month Horizon',  from: 'bp' },
+  { key: 'oneYear',   label: '1-Year Horizon',   from: 'bp' },
+  { key: 'fiveYear',  label: '5-Year Horizon',   from: 'bp' },
+  { key: 'tenYear',   label: '10-Year Horizon',  from: 'bp' },
+  { key: 'fulfilled', label: 'Fulfilled Life',   from: 'vp' },
+  { key: 'morning',   label: 'Ideal Morning',    from: 'vp' },
+  { key: 'legacy',    label: 'Your Legacy',      from: 'vp' },
+];
+function currentBlueprintSnapshot() {
+  const db = state.destinyBlueprint, v = state.visionPage;
+  const o = {};
+  BLUEPRINT_FIELDS.forEach(f => { o[f.key] = (f.from === 'bp' ? db[f.key] : v[f.key]) || ''; });
+  return o;
+}
+
+function compareToSeason(snapId, otherId = 'now') {
   const snap = state.blueprintHistory.find(s => s.id === snapId);
   if (!snap) return;
-  const db = state.destinyBlueprint;
-  const v = state.visionPage;
+  const other = otherId === 'now' ? currentBlueprintSnapshot() : state.blueprintHistory.find(s => s.id === Number(otherId));
+  if (!other) return;
+  const fmt = d => new Date(d).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+  const otherLabel = otherId === 'now' ? 'Now' : fmt(other.savedDate);
+
   document.getElementById('completionEmoji').textContent = '🔄';
-  document.getElementById('completionTitle').textContent = 'Then vs. Now';
-  document.getElementById('completionSub').textContent = `Comparing ${new Date(snap.savedDate).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})} to today`;
+  document.getElementById('completionTitle').textContent = 'Then vs. ' + otherLabel;
+  document.getElementById('completionSub').textContent = `Comparing ${fmt(snap.savedDate)} to ${otherId === 'now' ? 'today' : fmt(other.savedDate)}`;
+
+  const picker = `<div style="text-align:left;margin-bottom:12px">
+    <div style="font-size:11px;color:var(--ink3);margin-bottom:3px">Compare ${fmt(snap.savedDate)} with:</div>
+    <select class="field-select" onchange="compareToSeason(${snap.id}, this.value)">
+      <option value="now" ${otherId==='now'?'selected':''}>Now (current blueprint)</option>
+      ${state.blueprintHistory.filter(s => s.id !== snap.id).map(s => `<option value="${s.id}" ${String(otherId)===String(s.id)?'selected':''}>${fmt(s.savedDate)}</option>`).join('')}
+    </select>
+  </div>`;
+
   let rows = '';
-  const pairs = [
-    ['Vision Statement', snap.statement, db.statement],
-    ['1-Year Horizon', snap.oneYear, db.oneYear],
-    ['5-Year Horizon', snap.fiveYear, db.fiveYear],
-    ['Fulfilled Life', snap.fulfilled, v.fulfilled],
-  ];
-  pairs.forEach(([label, then, now]) => {
-    if (then || now) {
-      rows += `<div style="text-align:left;margin-bottom:10px">
-        <div style="font-size:11px;color:var(--ink3);font-weight:600;margin-bottom:2px">${label}</div>
-        <div style="font-size:12px;color:var(--ink3);margin-bottom:2px">Then: ${escapeHtml(then||'(blank)')}</div>
-        <div style="font-size:12px;color:var(--ink)">Now: ${escapeHtml(now||'(blank)')}</div>
-      </div>`;
-    }
+  BLUEPRINT_FIELDS.forEach(f => {
+    const then = (snap[f.key] || '').trim(), now = (other[f.key] || '').trim();
+    if (!then && !now) return;
+    const same = then === now;
+    rows += `<div style="text-align:left;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--surface2)">
+      <div style="font-size:11px;color:var(--ink3);font-weight:700;margin-bottom:4px">${f.label} ${same?'<span style="font-weight:400">· unchanged</span>':'<span style="color:var(--accent)">· changed</span>'}</div>
+      <div style="font-size:12px;color:var(--ink3);margin-bottom:3px"><b>Then:</b> ${then ? escapeHtml(then).replace(/\n/g,'<br>') : '<i>(blank)</i>'}</div>
+      <div style="font-size:12px;color:var(--ink)"><b>${otherLabel}:</b> ${now ? escapeHtml(now).replace(/\n/g,'<br>') : '<i>(blank)</i>'}</div>
+    </div>`;
   });
-  document.getElementById('completionList').innerHTML = rows || `<div style="color:var(--ink3);font-style:italic">Nothing to compare yet</div>`;
+  const list = document.getElementById('completionList');
+  list.style.maxHeight = '50vh';
+  list.innerHTML = picker + (rows || `<div style="color:var(--ink3);font-style:italic">Nothing to compare yet</div>`);
   document.getElementById('completionPts').textContent = '';
   document.getElementById('completionOverlay').classList.add('show');
 }
@@ -4353,7 +4502,7 @@ function getProjectedTaskMap(rangeStart, rangeEnd) {
   }
 
   state.goals.forEach(g => {
-    if (g.done) return;
+    if (g.done || isGoalSuspended(g)) return;
     const isSched = !!g.scheduledId;
     let addedViaToday = false;
 
@@ -4404,12 +4553,12 @@ function getProjectedTaskMap(rangeStart, rangeEnd) {
     while (guard++ < 1000) {
       const dKey = dateKey(cursor);
       if (dKey > rangeEnd) break;
-      if (dKey >= rangeStart) {
+      if (dKey >= rangeStart && !scDateIsPaused(sc, dKey)) {
         const spawned = state.goals.find(g => g.scheduledId === sc.id && g.scheduledDue === dKey)
           || state.goalHistory.find(g => g.scheduledId === sc.id && g.scheduledDue === dKey);
         if (!spawned) {
           addItem(dKey, {
-            goal: { id: 0, uid: `sc_proj_${sc.id}_${dKey}`, title: sc.title, category: sc.category, scheduledId: sc.id, done: false },
+            goal: { id: 0, uid: `sc_proj_${sc.id}_${dKey}`, title: sc.title, category: sc.category, scheduledId: sc.id, done: false, time: sc.time || '', endTime: sc.endTime || '' },
             actionText: null, isScheduled: true, isProjected: true,
           }, true);
         }
@@ -4542,7 +4691,260 @@ function renderMonthCalendar() {
 }
 
 // ── WEEK VIEW — Sunday to Saturday calendar week, day-by-day ──────
+// ═══════════════════════════════════════════════════════════════════
+// TIME HELPERS shared by the timetable, Today view, and reminders
+// ═══════════════════════════════════════════════════════════════════
+function itemActionObj(item) { return item.actionId ? (item.goal.actions || []).find(a => a.id === item.actionId) : null; }
+// A task's own time. Goals use goal.time/endTime; actions use their own — they don't inherit,
+// so a timed goal's untimed actions never appear twice on the table.
+function itemTimes(item) {
+  const a = itemActionObj(item);
+  if (item.actionText) return (a && a.time) ? { start: a.time, end: a.endTime || '' } : null;
+  return item.goal.time ? { start: item.goal.time, end: item.goal.endTime || '' } : null;
+}
+function isItemP0(item) { const a = itemActionObj(item); return a ? !!a.p0 : !!item.goal.p0; }
+function ttToMin(t) { const p = String(t || '0:0').split(':').map(Number); return (p[0] || 0) * 60 + (p[1] || 0); }
+function ttLabel(min) {
+  const h = Math.floor(min / 60), m = min % 60, h12 = ((h + 11) % 12) + 1;
+  return m ? `${h12}:${String(m).padStart(2, '0')}` : `${h12}${h >= 12 ? 'pm' : 'am'}`;
+}
+
+// ═══════════════════════════════════════════════════════════════════
+// PRIORITY 0 — flagged on the Today / Tomorrow pills only
+// ═══════════════════════════════════════════════════════════════════
+function toggleP0(goalId, actionId) {
+  const g = state.goals.find(x => x.id === goalId);
+  if (!g) return;
+  let target = g;
+  if (actionId) target = (g.actions || []).find(a => a.id === actionId);
+  if (!target) return;
+  target.p0 = !target.p0;
+  saveState(); renderMain();
+  showToast(target.p0 ? '🔴 Marked Priority 0' : 'Priority 0 removed');
+}
+
+// One tappable task row (used by the Priority 0 panel and the category groups)
+function renderTaskRow(item, isInteractive, showContext, labelOverride) {
+  const g = item.goal, isAction = !!item.actionText, tm = itemTimes(item), p0 = isItemP0(item);
+  let check;
+  if (!g.id) check = `<div style="width:22px;height:22px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:13px">🔄</div>`;
+  else {
+    const fn = item.occDate ? `toggleOccurrence(${g.id},${item.actionId},'${item.occDate}')` : item.actionId ? `toggleAction(${g.id},${item.actionId})` : `toggleGoal(${g.id})`;
+    check = `<div class="goal-check ${(!isAction && g.done) ? 'checked' : ''}" style="width:22px;height:22px;flex-shrink:0;${isInteractive ? '' : 'opacity:0.4;cursor:default'}" ${isInteractive ? `onclick="${fn}"` : ''}></div>`;
+  }
+  const cat = state.categories.find(c => c.id === g.category);
+  const label = labelOverride || (isAction ? item.actionText : g.title);
+  const ctx = showContext ? `<div class="task-ctx">${cat ? `<span class="cat-dot" style="display:inline-block;margin-right:5px;background:var(--c-${cat.color})"></span>${escapeHtml(cat.name)}` : ''}${isAction ? ` · ${escapeHtml(g.title)}` : ''}</div>` : '';
+  const timeChip = tm ? `<span class="goal-deadline" style="margin-left:6px">⏰ ${fmtTimeRange(tm.start, tm.end)}</span>` : '';
+  const flag = g.id ? `<button class="p0-pill ${p0 ? 'on' : ''}" onclick="toggleP0(${g.id},${item.actionId || 0})" title="Mark as Priority 0 — do first">P0</button>` : '';
+  return `<div class="task-row">
+    ${check}
+    <div style="flex:1;min-width:0"><div class="quick-task-text">${escapeHtml(label)}${timeChip}</div>${ctx}</div>
+    ${flag}
+  </div>`;
+}
+
+// ═══════════════════════════════════════════════════════════════════
+// WEEK VIEW: Cards ⇄ Timetable
+// ═══════════════════════════════════════════════════════════════════
+function setWeekMode(m) { state.timetable.mode = m; saveState(); renderMain(); }
+function setTimetableHours() {
+  const s = document.getElementById('tt-start').value, e = document.getElementById('tt-end').value;
+  if (!s || !e || ttToMin(e) <= ttToMin(s)) { showToast('"Day ends" must be after "Day starts"'); renderMain(); return; }
+  state.timetable.start = s; state.timetable.end = e;
+  saveState(); renderMain();
+}
+function ttTap(el) { showToast(el.dataset.info); }
+
+function renderWeekTable() {
+  const tt = state.timetable;
+  const { start, end } = getCurrentWeekRange();
+  const taskMap = getProjectedTaskMap(start, end);
+  const origin = Math.floor(ttToMin(tt.start) / 30) * 30;
+  const N = Math.max(1, Math.ceil((ttToMin(tt.end) - origin) / 30));
+  const today = todayKey();
+  let untimed = 0; const outside = [];
+
+  let html = `<div class="tt-settings">
+    <label>Day starts <input type="time" id="tt-start" value="${tt.start}" onchange="setTimetableHours()"></label>
+    <label>Day ends <input type="time" id="tt-end" value="${tt.end}" onchange="setTimetableHours()"></label>
+  </div>
+  <div class="heatmap-sub" style="margin:0 0 8px">Each column is 30 minutes. Scroll sideways to see the whole day →</div>
+  <div class="tt-wrap"><table class="tt-table"><thead><tr><th class="tt-corner"></th>`;
+  for (let s = 0; s < N; s++) {
+    const min = origin + s * 30;
+    html += `<th class="tt-slot-h ${min % 60 === 0 ? 'hr' : ''}">${ttLabel(min)}</th>`;
+  }
+  html += `</tr></thead><tbody>`;
+
+  let cursor = new Date(start); const endD = new Date(end);
+  while (cursor <= endD) {
+    const dKey = dateKey(cursor);
+    const dayData = taskMap[dKey];
+    const events = [];
+    (dayData ? dayData.items : []).forEach(item => {
+      const tm = itemTimes(item);
+      if (!tm) { untimed++; return; }
+      const s = ttToMin(tm.start), e = tm.end ? ttToMin(tm.end) : s + 30;
+      const label = item.actionText || item.goal.title;
+      if (e <= origin || s >= origin + N * 30) { outside.push(`${label} (${fmtTimeRange(tm.start, tm.end)}, ${cursor.toLocaleDateString('en-GB', { weekday: 'short' })})`); return; }
+      const sSlot = Math.max(0, Math.floor((s - origin) / 30));
+      let eSlot = Math.min(N, Math.ceil((e - origin) / 30));
+      if (eSlot <= sSlot) eSlot = sSlot + 1;
+      events.push({ sSlot, eSlot, item, tm, label });
+    });
+    // Overlapping tasks get separate rows within the day so nothing is hidden or squashed
+    events.sort((a, b) => a.sSlot - b.sSlot || (b.eSlot - b.sSlot) - (a.eSlot - a.sSlot));
+    const laneEnd = [];
+    events.forEach(ev => {
+      let i = laneEnd.findIndex(le => le <= ev.sSlot);
+      if (i === -1) { i = laneEnd.length; laneEnd.push(0); }
+      laneEnd[i] = ev.eSlot; ev.lane = i;
+    });
+    const L = Math.max(1, laneEnd.length);
+    const isToday = dKey === today;
+    for (let lane = 0; lane < L; lane++) {
+      html += `<tr class="${lane === 0 ? 'tt-day-start' : ''}">`;
+      if (lane === 0) html += `<th class="tt-day ${isToday ? 'today' : ''}" rowspan="${L}"><div class="d">${cursor.toLocaleDateString('en-GB', { weekday: 'short' })}</div><div class="n">${cursor.getDate()}</div></th>`;
+      const laneEvents = events.filter(e => e.lane === lane).sort((a, b) => a.sSlot - b.sSlot);
+      let s = 0, idx = 0;
+      while (s < N) {
+        const ev = laneEvents[idx];
+        if (ev && ev.sSlot === s) {
+          const cat = state.categories.find(c => c.id === ev.item.goal.category);
+          const col = cat ? `var(--c-${cat.color})` : 'var(--ink3)', bg = cat ? `var(--c-${cat.color}-l)` : 'var(--surface2)';
+          const info = `${ev.label}${ev.item.actionText ? ' — ' + ev.item.goal.title : ''} · ${fmtTimeRange(ev.tm.start, ev.tm.end)}`;
+          html += `<td class="tt-ev" colspan="${ev.eSlot - ev.sSlot}" style="background:${bg};border-left:3px solid ${col}" data-info="${escapeHtml(info)}" onclick="ttTap(this)">
+            <div class="tt-ev-inner"><div class="tt-ev-title">${escapeHtml(ev.label)}</div><div class="tt-ev-time">${fmtTimeRange(ev.tm.start, ev.tm.end)}</div></div></td>`;
+          s = ev.eSlot; idx++;
+        } else {
+          html += `<td class="tt-cell ${(origin + s * 30) % 60 === 0 ? 'hr' : ''}"></td>`; s++;
+        }
+      }
+      html += `</tr>`;
+    }
+    cursor.setDate(cursor.getDate() + 1);
+  }
+  html += `</tbody></table></div>`;
+
+  if (untimed) html += `<div class="heatmap-sub" style="margin-top:10px">${untimed} task${untimed !== 1 ? 's' : ''} this week ha${untimed !== 1 ? 've' : 's'} no time set, so ${untimed !== 1 ? 'they only appear' : 'it only appears'} in Cards view. Add a From/To time to place ${untimed !== 1 ? 'them' : 'it'} on the table.</div>`;
+  if (outside.length) html += `<div class="heatmap-sub" style="margin-top:6px">Outside your day (${tt.start}–${tt.end}): ${outside.map(escapeHtml).join('; ')}</div>`;
+  return html;
+}
+
 function renderWeekByDay() {
+  const mode = state.timetable.mode;
+  const toggle = `<div class="view-toggle">
+    <button class="${mode !== 'table' ? 'on' : ''}" onclick="setWeekMode('cards')">▤ Cards</button>
+    <button class="${mode === 'table' ? 'on' : ''}" onclick="setWeekMode('table')">▦ Table</button>
+  </div>`;
+  return toggle + (mode === 'table' ? renderWeekTable() : renderWeekCards());
+}
+
+// ═══════════════════════════════════════════════════════════════════
+// REMINDERS — in-app alerts + calendar (.ics) export
+// ═══════════════════════════════════════════════════════════════════
+function remindersEnabled() { return !!(state.reminders && state.reminders.enabled); }
+
+async function setRemindersEnabled(on) {
+  if (on) {
+    if (!('Notification' in window)) { showToast('This browser does not support notifications'); return; }
+    let perm = Notification.permission;
+    if (perm === 'default') perm = await Notification.requestPermission();
+    if (perm !== 'granted') { showToast('Notifications are blocked — allow them in browser settings'); return; }
+  }
+  state.reminders.enabled = on;
+  saveState(); renderMain();
+  showToast(on ? '🔔 Reminders on' : 'Reminders off');
+}
+function setReminderLead(v) { state.reminders.leadMin = parseInt(v) || 30; saveState(); renderMain(); }
+
+function fireReminder(title, body) {
+  showToast('🔔 ' + title + ' — ' + body);
+  try {
+    if ('Notification' in window && Notification.permission === 'granted') {
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.getRegistration().then(reg => {
+          if (reg && reg.showNotification) reg.showNotification(title, { body, tag: title + body });
+          else new Notification(title, { body });
+        }).catch(() => { try { new Notification(title, { body }); } catch (e) {} });
+      } else new Notification(title, { body });
+    }
+  } catch (e) {}
+}
+
+function checkReminders() {
+  if (!remindersEnabled()) return;
+  const now = new Date(), today = dateKey(now), lead = state.reminders.leadMin || 30;
+  const map = getProjectedTaskMap(today, today);
+  const items = (map[today] && map[today].items) || [];
+  if (!state.reminders.notified) state.reminders.notified = {};
+  Object.keys(state.reminders.notified).forEach(k => { if (!k.startsWith(today)) delete state.reminders.notified[k]; });
+  let changed = false;
+  items.forEach(item => {
+    const tm = itemTimes(item);
+    if (!tm || item.goal.done) return;
+    const key = `${today}|${item.goal.uid}|${item.actionId || ''}|${tm.start}`;
+    if (state.reminders.notified[key]) return;
+    const startAt = new Date(`${today}T${tm.start}:00`);
+    const minsAway = (startAt - now) / 60000;
+    if (minsAway <= lead && minsAway > 0) {
+      state.reminders.notified[key] = 1; changed = true;
+      fireReminder(item.actionText || item.goal.title, `Starts at ${tm.start} (in ${Math.max(1, Math.round(minsAway))} min)`);
+    }
+  });
+  if (changed) saveState();
+}
+
+function icsEscape(s) { return String(s || '').replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n'); }
+function exportCalendarICS() {
+  const lead = (state.reminders && state.reminders.leadMin) || 30;
+  const pad = n => String(n).padStart(2, '0');
+  const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z');
+  const from = todayKey(), to = dateKey(new Date(new Date().setDate(new Date().getDate() + 14)));
+  const map = getProjectedTaskMap(from, to);
+  const fmtDT = (dKey, hhmm) => dKey.replace(/-/g, '') + 'T' + hhmm.replace(':', '') + '00';
+  const out = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Life Goals//EN', 'CALSCALE:GREGORIAN'];
+  let n = 0;
+  Object.keys(map).sort().forEach(dKey => {
+    map[dKey].items.forEach(item => {
+      const tm = itemTimes(item);
+      if (!tm) return;
+      const sMin = ttToMin(tm.start), eMin = tm.end ? ttToMin(tm.end) : sMin + 30;
+      const endStr = `${pad(Math.floor(eMin / 60) % 24)}:${pad(eMin % 60)}`;
+      const cat = state.categories.find(c => c.id === item.goal.category);
+      out.push('BEGIN:VEVENT',
+        `UID:${item.goal.uid}-${item.actionId || 'g'}-${dKey}@lifegoals`,
+        `DTSTAMP:${stamp}`,
+        `DTSTART:${fmtDT(dKey, tm.start)}`,
+        `DTEND:${fmtDT(dKey, endStr)}`,
+        `SUMMARY:${icsEscape(item.actionText || item.goal.title)}`,
+        `DESCRIPTION:${icsEscape((cat ? cat.name : '') + (item.actionText ? ' · ' + item.goal.title : ''))}`,
+        'BEGIN:VALARM', `TRIGGER:-PT${lead}M`, 'ACTION:DISPLAY', 'DESCRIPTION:Reminder', 'END:VALARM',
+        'END:VEVENT');
+      n++;
+    });
+  });
+  out.push('END:VCALENDAR');
+  if (!n) { showToast('No timed tasks in the next 14 days — add From/To times first'); return; }
+  downloadReportFile(out.join('\r\n'), 'life-goals-reminders.ics', 'text/calendar');
+  showToast(`✓ ${n} timed task${n !== 1 ? 's' : ''} exported — open the file to add them to your calendar`);
+}
+
+function renderRemindersSettings() {
+  const on = remindersEnabled(), lead = state.reminders.leadMin || 30;
+  return `<div class="heatmap-title" style="margin:18px 0 8px">🔔 Reminders</div>
+    <div class="heatmap-sub" style="margin-bottom:10px">Get nudged before a timed task starts. In-app reminders only fire while the app is open (or still running in the background) — for alerts that arrive even when it's closed, add your timed tasks to your phone's calendar below.</div>
+    <div style="display:flex;gap:8px;margin-bottom:10px">
+      <button class="btn ${on ? 'btn-primary' : 'btn-ghost'}" style="flex:1" onclick="setRemindersEnabled(${!on})">${on ? '🔔 Reminders on' : 'Turn on reminders'}</button>
+      <select class="field-select" style="flex:1" onchange="setReminderLead(this.value)">
+        ${[10, 15, 30, 45, 60].map(m => `<option value="${m}" ${m === lead ? 'selected' : ''}>${m} min before</option>`).join('')}
+      </select>
+    </div>
+    <button class="btn btn-ghost" style="width:100%;margin-bottom:6px" onclick="exportCalendarICS()">📅 Add next 14 days to my calendar (with ${lead}-min alerts)</button>`;
+}
+
+function renderWeekCards() {
   const { start, end } = getCurrentWeekRange();
   const taskMap = getProjectedTaskMap(start, end);
   const today = todayKey();
@@ -4783,11 +5185,25 @@ function renderTodayPage() {
     return html;
   }
 
-  // Group items by CATEGORY then by GOAL — so actions sit under their parent goal
+  const isInteractive = taskHorizon === 'today';
+  // Timed tasks read top-to-bottom like the day itself
+  const sortedItems = [...dayData.items].sort((a, b) => ((itemTimes(a) || {}).start || '99:99').localeCompare((itemTimes(b) || {}).start || '99:99'));
+
+  // 🔴 PRIORITY 0 — flagged tasks come first, before everything else
+  const p0Items = sortedItems.filter(isItemP0);
+  if (p0Items.length) {
+    html += `<div class="p0-panel">
+      <div class="p0-title">🔴 Priority 0 <span class="p0-count">${p0Items.length}</span></div>
+      <div class="p0-sub">Do these before anything else.</div>
+      ${p0Items.map(it => renderTaskRow(it, isInteractive, true)).join('')}
+    </div>`;
+  }
+
+  // Everything else: Category (header) → Goal → its actions
   const grouped = {};
-  dayData.items.forEach(item => {
+  sortedItems.filter(it => !isItemP0(it)).forEach(item => {
     const catId = item.goal.category || '_none';
-    if (!grouped[catId]) grouped[catId] = { cat: state.categories.find(c=>c.id===catId), goalMap: {} };
+    if (!grouped[catId]) grouped[catId] = { cat: state.categories.find(c => c.id === catId), goalMap: {} };
     const gKey = item.goal.id + '_' + item.goal.uid;
     if (!grouped[catId].goalMap[gKey]) grouped[catId].goalMap[gKey] = { goal: item.goal, actions: [], isGoalItself: false };
     if (item.actionText) grouped[catId].goalMap[gKey].actions.push(item);
@@ -4798,37 +5214,16 @@ function renderTodayPage() {
     html += `<div class="category-section">`;
     if (cat) html += `<div class="category-head"><div class="cat-dot" style="background:var(--c-${cat.color})"></div><div class="cat-name" style="font-size:14px">${escapeHtml(cat.name)}</div></div>`;
 
-    const isInteractive = taskHorizon === 'today';
-
     Object.values(goalMap).forEach(({ goal, actions, isGoalItself }) => {
       html += `<div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px;margin-bottom:8px;box-shadow:var(--shadow)">`;
-      html += `<div style="font-size:13.5px;font-weight:500;color:${goal.done?'var(--ink3)':'var(--ink)'};${goal.done?'text-decoration:line-through':''};margin-bottom:${actions.length?'8px':'0'}">${escapeHtml(goal.title)}`;
-      if (goal.time) html += `<span class="goal-deadline" style="margin-left:6px">⏰ ${goal.time}</span>`;
+      html += `<div style="font-size:13.5px;font-weight:500;color:${goal.done ? 'var(--ink3)' : 'var(--ink)'};${goal.done ? 'text-decoration:line-through' : ''};margin-bottom:${(actions.length || isGoalItself) ? '8px' : '0'}">${escapeHtml(goal.title)}`;
       if (goal.scheduledId) html += `<span style="font-size:10px;color:var(--c-health);font-weight:600;margin-left:6px">🔄 Scheduled</span>`;
       html += `</div>`;
 
-      if (isGoalItself && !actions.length) {
-        if (goal.id) {
-          html += `<div class="quick-task-row" style="padding:0;border:none;background:none;margin:0">
-            <div class="goal-check ${goal.done?'checked':''}" style="width:22px;height:22px;${isInteractive?'':'opacity:0.4;cursor:default'}" ${isInteractive?`onclick="toggleGoal(${goal.id})"`:''}></div>
-            <div class="quick-task-text ${goal.done?'done':''}">Mark complete</div>
-          </div>`;
-        }
+      if (isGoalItself && !actions.length && goal.id) {
+        html += renderTaskRow({ goal, actionText: null }, isInteractive, false, 'Mark complete');
       }
-
-      actions.forEach(item => {
-        if (item.occDate) {
-          html += `<div class="quick-task-row" style="padding:4px 0;border:none;background:none;margin:0">
-            <div class="goal-check" style="width:22px;height:22px;${isInteractive?'':'opacity:0.4;cursor:default'}" ${isInteractive?`onclick="toggleOccurrence(${goal.id},${item.actionId},'${item.occDate}')"`:''}></div>
-            <div class="quick-task-text">${escapeHtml(item.actionText)}</div>
-          </div>`;
-        } else if (item.actionId) {
-          html += `<div class="quick-task-row" style="padding:4px 0;border:none;background:none;margin:0">
-            <div class="goal-check" style="width:22px;height:22px;${isInteractive?'':'opacity:0.4;cursor:default'}" ${isInteractive?`onclick="toggleAction(${goal.id},${item.actionId})"`:''}></div>
-            <div class="quick-task-text">${escapeHtml(item.actionText)}</div>
-          </div>`;
-        }
-      });
+      actions.forEach(item => { html += renderTaskRow(item, isInteractive, false); });
       html += `</div>`;
     });
     html += `</div>`;
@@ -4894,6 +5289,7 @@ function spawnScheduledInstances() {
     let count = 0;
     while (dateKey(cursor) <= today && count++ < safeguard) {
       const dueDate = dateKey(cursor);
+      if (scDateIsPaused(sc, dueDate)) { cursor.setDate(cursor.getDate() + stepDays); continue; }
       // Check if an instance for this exact dueDate already exists
       const alreadySpawned = state.goals.find(g =>
         g.scheduledId === sc.id && g.scheduledDue === dueDate
@@ -4925,6 +5321,7 @@ function spawnScheduledInstances() {
           actions: instanceActions,
           isToday: false,
           scheduledId: sc.id,        // link back to the template
+          time: sc.time || '', endTime: sc.endTime || '',
           scheduledDue: dueDate,     // which occurrence this is
         });
         spawned++;
@@ -4974,6 +5371,8 @@ function openScheduledModal(id = null) {
     document.getElementById('sc-unit').value = sc.unit;
     document.getElementById('sc-first').value = sc.firstDue;
     document.getElementById('sc-points').value = sc.points;
+    document.getElementById('sc-time').value = sc.time || '';
+    document.getElementById('sc-time-end').value = sc.endTime || '';
     document.getElementById('sc-notes').value = sc.notes || '';
     document.getElementById('sc-milestone-count').value = sc.milestoneCount || '';
     document.getElementById('sc-milestone-pts').value = sc.milestonePoints || 25;
@@ -4988,6 +5387,8 @@ function openScheduledModal(id = null) {
     document.getElementById('sc-unit').value = 'days';
     document.getElementById('sc-first').value = todayKey();
     document.getElementById('sc-points').value = 5;
+    document.getElementById('sc-time').value = '';
+    document.getElementById('sc-time-end').value = '';
     document.getElementById('sc-notes').value = '';
     document.getElementById('sc-milestone-count').value = '';
     document.getElementById('sc-milestone-pts').value = 25;
@@ -5045,6 +5446,7 @@ function saveScheduledGoal() {
   if (!title) { showToast('Please enter a title'); return; }
   const firstDue = document.getElementById('sc-first').value;
   if (!firstDue) { showToast('Please set a first due date'); return; }
+  if (timesInvalid(document.getElementById('sc-time').value, document.getElementById('sc-time-end').value)) return;
 
   const milestoneCount = parseInt(document.getElementById('sc-milestone-count').value) || 0;
 
@@ -5056,6 +5458,7 @@ function saveScheduledGoal() {
     unit: document.getElementById('sc-unit').value,
     firstDue,
     points: parseInt(document.getElementById('sc-points').value) || 5,
+    time: document.getElementById('sc-time').value, endTime: document.getElementById('sc-time-end').value,
     notes: document.getElementById('sc-notes').value.trim(),
     actions: scActionsBuilder.map(a => ({ text: a.text, points: a.points })),
     active: true,
@@ -5108,11 +5511,39 @@ async function deleteScheduledGoal(id) {
 
 function toggleScheduledActive(id) {
   const sc = state.scheduledGoals.find(x => x.id === id);
-  sc.active = !sc.active;
+  const today = todayKey();
+  if (sc.active) {
+    // PAUSE — from today onward nothing about this schedule counts
+    sc.active = false;
+    sc.pausedAt = today;
+    showToast('Paused — nothing counts until you resume');
+  } else {
+    // RESUME — the paused stretch is recorded and permanently skipped.
+    // Counting starts again from today.
+    const lastPausedDay = dateKey(new Date(new Date(today).setDate(new Date(today).getDate() - 1)));
+    if (sc.pausedAt && sc.pausedAt <= lastPausedDay) {
+      if (!sc.pausedRanges) sc.pausedRanges = [];
+      sc.pausedRanges.push({ from: sc.pausedAt, to: lastPausedDay });
+      // Drop untouched live instances that fell inside the paused stretch,
+      // so they don't suddenly appear overdue the moment you resume.
+      state.goals = state.goals.filter(g => {
+        if (g.scheduledId !== sc.id || !g.scheduledDue) return true;
+        const insideGap = g.scheduledDue >= sc.pausedAt && g.scheduledDue <= lastPausedDay;
+        const touched = (g.actions||[]).some(a => a.done || (a.occurrences||[]).some(o => o.done));
+        return !(insideGap && !touched);
+      });
+    }
+    sc.pausedAt = null;
+    sc.active = true;
+    spawnScheduledInstances();
+    showToast('Resumed — counting from today');
+  }
   saveState();
   renderMain();
-  showToast(sc.active ? 'Schedule resumed' : 'Schedule paused');
 }
+
+let scheduledCatFilter = 'all';
+function setScheduledCat(id) { scheduledCatFilter = id; renderMain(); }
 
 function renderScheduledPage() {
   if (!state.scheduledGoals) state.scheduledGoals = [];
@@ -5143,7 +5574,22 @@ function renderScheduledPage() {
   const catOrder = state.categories.map(c => c.id);
   const sortedCatIds = [...catOrder.filter(id => byCat[id]), ...Object.keys(byCat).filter(id => !catOrder.includes(id))];
 
-  sortedCatIds.forEach(catId => {
+  if (scheduledCatFilter !== 'all' && !sortedCatIds.includes(scheduledCatFilter)) scheduledCatFilter = 'all';
+
+  // Sticky category pills — jump between categories without scrolling
+  html += `<div class="cat-pills-row" style="display:flex;margin:0 -14px 14px;padding:0 14px 10px;border-bottom:1px solid var(--border)">
+    <div class="cat-pill ${scheduledCatFilter==='all'?'active':''}" onclick="setScheduledCat('all')">All</div>
+    ${sortedCatIds.map(id => {
+      const ct = state.categories.find(x => x.id === id);
+      const nm = ct ? ct.name : 'Uncategorised';
+      const on = scheduledCatFilter === id;
+      return `<div class="cat-pill ${on?'active':''}" onclick="setScheduledCat('${id}')" style="${on&&ct?`background:var(--c-${ct.color});border-color:var(--c-${ct.color})`:''}">${escapeHtml(nm)}</div>`;
+    }).join('')}
+  </div>`;
+
+  const visibleCatIds = scheduledCatFilter === 'all' ? sortedCatIds : sortedCatIds.filter(id => id === scheduledCatFilter);
+
+  visibleCatIds.forEach(catId => {
     const schedules = byCat[catId];
     const cat = state.categories.find(c => c.id === catId);
 
@@ -5174,7 +5620,7 @@ function renderScheduledPage() {
       // Subgroup label if set
       const sg = cat && sc.subgroup ? cat.subgroups?.find(s => s.id === sc.subgroup) : null;
 
-      html += `<div class="scheduled-card">
+      html += `<div class="scheduled-card${sc.active ? '' : ' is-paused'}">
         <div class="scheduled-top">
           <div class="scheduled-icon">${sc.active ? '🔄' : '⏸️'}</div>
           <div class="scheduled-body">
@@ -5188,7 +5634,8 @@ function renderScheduledPage() {
             </div>
             ${sc.active
               ? `<div class="scheduled-next ${nextCls}">📍 ${nextLabel}</div>`
-              : '<div class="scheduled-meta" style="font-style:italic">Paused</div>'}
+              : `<div class="paused-badge">⏸ Paused since ${new Date(sc.pausedAt||todayKey()).toLocaleDateString('en-GB',{day:'numeric',month:'short'})} — not counting</div>`}
+            ${(sc.pausedRanges && sc.pausedRanges.length) ? `<div style="font-size:10.5px;color:var(--ink3);margin-top:4px">Earlier pauses: ${sc.pausedRanges.slice(-3).map(r => new Date(r.from).toLocaleDateString('en-GB',{day:'numeric',month:'short'}) + (r.to!==r.from ? '–' + new Date(r.to).toLocaleDateString('en-GB',{day:'numeric',month:'short'}) : '')).join(', ')}</div>` : ''}
             ${sc.milestoneCount ? (() => {
               const baseline = sc.milestoneBaseline || 0;
               const sinceBaseline = Math.max(0, completedInstances.length - baseline);
@@ -5246,7 +5693,7 @@ function renderOverduePage() {
   const grouped = {};
 
   state.goals.forEach(g => {
-    if (g.done) return;
+    if (g.done || isGoalSuspended(g)) return;
     const goalOverdue = g.deadline && g.deadline < today && (!g.actions || !g.actions.length);
     const goalWithActionsOverdue = g.deadline && g.deadline < today && g.actions && g.actions.length;
     const overdueActions = (g.actions||[]).filter(a => {
@@ -5458,21 +5905,31 @@ function renderDailyPage() {
   html += `<div class="week-prompt-card">
     <div class="week-prompt-q">🌅 Morning intention</div>
     <div style="font-size:12px;color:var(--ink3);margin-bottom:6px">What's one thing you can do today to move closer to your future?</div>
-    <textarea class="checkin-textarea" id="checkin-morning" placeholder="Write here...">${escapeHtml(c.morning||'')}</textarea>
+    <textarea class="checkin-textarea" id="checkin-morning" placeholder="Write here..." oninput="autosaveDaily()">${escapeHtml(c.morning||'')}</textarea>
   </div>`;
 
   html += `<div class="week-prompt-card">
     <div class="week-prompt-q">✨ Evidence</div>
     <div style="font-size:12px;color:var(--ink3);margin-bottom:6px">One thing today that proves you're becoming the person you said you'd be:</div>
-    <textarea class="checkin-textarea" id="daily-evidence" placeholder="Write here..."></textarea>
+    <textarea class="checkin-textarea" id="daily-evidence" placeholder="Write here..." oninput="autosaveDaily()">${escapeHtml(c.evidenceDraft||'')}</textarea>
   </div>`;
 
   html += `<div class="week-prompt-card">
     <div class="week-prompt-q">🌙 Evening reflection</div>
     <div style="font-size:12px;color:var(--ink3);margin-bottom:6px">What did you do today that moved you forward?</div>
-    <textarea class="checkin-textarea" id="checkin-evening" placeholder="Write here...">${escapeHtml(c.evening||'')}</textarea>
+    <textarea class="checkin-textarea" id="checkin-evening" placeholder="Write here..." oninput="autosaveDaily()">${escapeHtml(c.evening||'')}</textarea>
   </div>`;
 
+  // YOU decide how the day went — no guessing from keywords.
+  html += `<div class="week-prompt-card">
+    <div class="week-prompt-q">🎯 Did you follow your intention today?</div>
+    <div class="verdict-row">
+      ${[['full','✓ Fully'],['partial','◐ Partly'],['none','✕ Not at all']].map(([v,l]) =>
+        `<button class="verdict-btn v-${v} ${c.verdict===v?'selected':''}" onclick="setTodayVerdict('${v}')">${l}</button>`).join('')}
+    </div>
+  </div>`;
+
+  html += `<div id="draftStatus" style="text-align:center;font-size:11px;color:var(--ink3);margin-bottom:8px">Everything you type here saves automatically</div>`;
   html += `<button class="btn btn-primary" style="width:100%;margin-bottom:14px" onclick="saveDailyPage()">Save Today's Entry</button>`;
 
   html += renderCheckinInsights();
@@ -5483,16 +5940,57 @@ function renderDailyPage() {
     html += `<div class="heatmap-title" style="margin-bottom:10px">Previous Days</div>`;
     pastDates.slice(0, 14).forEach(d => {
       const entry = state.dailyCheckins[d];
-      const followed = checkinFollowedThrough(entry);
       const label = new Date(d).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
       html += `<div class="evidence-entry">
-        <div class="evidence-entry-date">${label} ${followed !== null ? (followed ? '<span style="color:var(--done)">✓ followed through</span>' : '<span style="color:var(--ink3)">— different path</span>') : ''}</div>
+        <div class="evidence-entry-date" style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
+          <span>${label}</span>
+          <span class="verdict-mini">${[['full','✓'],['partial','◐'],['none','✕']].map(([v,l]) =>
+            `<button class="verdict-chip v-${v} ${entry.verdict===v?'selected':''}" onclick="setPastVerdict('${d}','${v}')" title="${v==='full'?'Fully followed':v==='partial'?'Partly followed':'Not followed'}">${l}</button>`).join('')}${entry.verdict?'':'<i style="font-size:10px;color:var(--ink3);margin-left:6px">not rated</i>'}</span>
+        </div>
         ${entry.morning ? `<div class="evidence-entry-text" style="margin-bottom:3px"><b>Morning:</b> ${escapeHtml(entry.morning)}</div>` : ''}
         ${entry.evening ? `<div class="evidence-entry-text"><b>Evening:</b> ${escapeHtml(entry.evening)}</div>` : ''}
       </div>`;
     });
   }
   return html;
+}
+
+// AUTOSAVE — every keystroke is stored as a draft (debounced), so a morning
+// intention is still there in the evening without ever pressing Save.
+let _dailyAutosaveTimer = null;
+function autosaveDaily() {
+  clearTimeout(_dailyAutosaveTimer);
+  _dailyAutosaveTimer = setTimeout(() => {
+    const today = todayKey();
+    if (!state.dailyCheckins[today]) state.dailyCheckins[today] = {};
+    const m = document.getElementById('checkin-morning'), e = document.getElementById('checkin-evening'), ev = document.getElementById('daily-evidence');
+    if (!m || !e || !ev) return; // page no longer showing
+    state.dailyCheckins[today].morning = m.value;
+    state.dailyCheckins[today].evening = e.value;
+    state.dailyCheckins[today].evidenceDraft = ev.value;
+    saveState();
+    const s = document.getElementById('draftStatus');
+    if (s) s.textContent = '✓ Draft saved';
+  }, 350);
+}
+
+function setTodayVerdict(v) {
+  const today = todayKey();
+  if (!state.dailyCheckins[today]) state.dailyCheckins[today] = {};
+  // capture anything typed but not yet autosaved before re-rendering
+  const m = document.getElementById('checkin-morning'), e = document.getElementById('checkin-evening'), ev = document.getElementById('daily-evidence');
+  if (m) { state.dailyCheckins[today].morning = m.value; state.dailyCheckins[today].evening = e.value; state.dailyCheckins[today].evidenceDraft = ev.value; }
+  state.dailyCheckins[today].verdict = state.dailyCheckins[today].verdict === v ? null : v;
+  saveState();
+  renderMain();
+}
+
+function setPastVerdict(dKey, v) {
+  const entry = state.dailyCheckins[dKey];
+  if (!entry) return;
+  entry.verdict = entry.verdict === v ? null : v;
+  saveState();
+  renderMain();
 }
 
 function saveDailyPage() {
@@ -5505,6 +6003,7 @@ function saveDailyPage() {
   if (evidenceText) {
     state.evidenceJournal.push({ id: state.nextEvidenceId++, uid: newUID(), text: evidenceText, date: new Date().toISOString() });
   }
+  state.dailyCheckins[today].evidenceDraft = ''; // now saved to the journal, no longer a draft
   logActivity(today, 1);
   saveState();
   renderMain();
@@ -5577,23 +6076,20 @@ function closeAffirmation() {
 function renderCheckinPage() { return renderDailyPage(); }
 function saveCheckin() { saveDailyPage(); }
 
-// Very simple heuristic: do morning intention and evening report share a meaningful word?
+// Verdict is chosen by YOU (Fully / Partly / Not at all). The old version guessed
+// by checking whether morning and evening text shared a word, which was unreliable.
+// Returns 1 (fully), 0.5 (partly), 0 (not at all) or null (not rated yet).
 function checkinFollowedThrough(entry) {
-  if (!entry.morning || !entry.evening) return null;
-  const stop = new Set(['the','a','an','to','of','and','for','on','in','my','i','will','today','do','that','this','with','was','be','it','at']);
-  const wordsOf = s => s.toLowerCase().match(/[a-z]{4,}/g)?.filter(w => !stop.has(w)) || [];
-  const m = new Set(wordsOf(entry.morning));
-  const e = wordsOf(entry.evening);
-  return e.some(w => m.has(w));
+  if (!entry || !entry.verdict) return null;
+  return entry.verdict === 'full' ? 1 : entry.verdict === 'partial' ? 0.5 : 0;
 }
 
 function renderCheckinInsights() {
   const dates = Object.keys(state.dailyCheckins).filter(d => state.dailyCheckins[d].morning || state.dailyCheckins[d].evening);
   if (dates.length < 2) return '';
 
-  const withBoth = dates.filter(d => state.dailyCheckins[d].morning && state.dailyCheckins[d].evening);
-  const followed = withBoth.filter(d => checkinFollowedThrough(state.dailyCheckins[d]));
-  const pct = withBoth.length ? Math.round((followed.length / withBoth.length) * 100) : 0;
+  const rated = dates.map(d => checkinFollowedThrough(state.dailyCheckins[d])).filter(v => v !== null);
+  const pct = rated.length ? Math.round((rated.reduce((s,v) => s+v, 0) / rated.length) * 100) : null;
 
   // Word frequency across morning intentions — what keeps coming up
   const stop = new Set(['the','a','an','to','of','and','for','on','in','my','i','will','today','do','that','this','with','was','be','it','at','can','one','thing']);
@@ -5610,7 +6106,7 @@ function renderCheckinInsights() {
     <div class="ask-claude-title">📊 What This Data Shows</div>
     <div class="dash-summary-row" style="margin-bottom:12px">
       <div class="dash-stat-card"><div class="dash-stat-val">${dates.length}</div><div class="dash-stat-label">Check-ins logged</div></div>
-      <div class="dash-stat-card"><div class="dash-stat-val">${pct}%</div><div class="dash-stat-label">Followed through</div></div>
+      <div class="dash-stat-card"><div class="dash-stat-val">${pct===null?'—':pct+'%'}</div><div class="dash-stat-label">Followed through${rated.length?` (${rated.length} rated)`:' (rate your days)'}</div></div>
     </div>`;
   if (topWords.length) {
     html += `<div class="ask-claude-desc"><b>You keep mentioning:</b> ${topWords.map(([w,c]) => `${w} (${c}×)`).join(', ')}. That's worth noticing — it might point to what actually matters to you right now, or what's nagging at you.</div>`;
@@ -5725,17 +6221,20 @@ function renderWeeklyReviewPage() {
 
   // Reflection prompts — saved per week
   const existingReview = state.weeklyReviews.find(r => r.weekStart === startKey);
+  const wDraft = (state.weeklyDrafts && state.weeklyDrafts[startKey]) || null;
+  const wVal = (k) => escapeHtml((wDraft ? wDraft[k] : existingReview?.[k]) || '');
   html += `<div class="week-prompt-card">
     <div class="week-prompt-q">What's the biggest win this week, even a small one?</div>
-    <textarea class="checkin-textarea" id="wr-win" placeholder="Write here...">${escapeHtml(existingReview?.win || '')}</textarea>
+    <textarea class="checkin-textarea" id="wr-win" placeholder="Write here..." oninput="autosaveWeekly('${startKey}')">${wVal('win')}</textarea>
   </div>
   <div class="week-prompt-card">
     <div class="week-prompt-q">What kept slipping or felt hardest?</div>
-    <textarea class="checkin-textarea" id="wr-hard" placeholder="Write here...">${escapeHtml(existingReview?.hard || '')}</textarea>
+    <textarea class="checkin-textarea" id="wr-hard" placeholder="Write here..." oninput="autosaveWeekly('${startKey}')">${wVal('hard')}</textarea>
   </div>
   <div class="week-prompt-card">
     <div class="week-prompt-q">One thing to do differently next week?</div>
-    <textarea class="checkin-textarea" id="wr-change" placeholder="Write here...">${escapeHtml(existingReview?.change || '')}</textarea>
+    <textarea class="checkin-textarea" id="wr-change" placeholder="Write here..." oninput="autosaveWeekly('${startKey}')">${wVal('change')}</textarea>
+  <div id="weeklyDraftStatus" style="text-align:center;font-size:11px;color:var(--ink3);margin:-4px 0 10px">Everything you type here saves automatically</div>
   </div>`;
 
   html += `<button class="btn btn-primary" style="width:100%;margin-bottom:18px" onclick="saveWeeklyReview('${startKey}','${endKey}')">Save This Week's Review (+5pts)</button>`;
@@ -5759,6 +6258,22 @@ function renderWeeklyReviewPage() {
   }
 
   return html;
+}
+
+// AUTOSAVE the three prompts as a draft. Saving the review (button) is what
+// logs it to history and awards the +5pts — drafts alone never do.
+let _weeklyAutosaveTimer = null;
+function autosaveWeekly(startKey) {
+  clearTimeout(_weeklyAutosaveTimer);
+  _weeklyAutosaveTimer = setTimeout(() => {
+    const w = document.getElementById('wr-win'), h = document.getElementById('wr-hard'), ch = document.getElementById('wr-change');
+    if (!w || !h || !ch) return;
+    if (!state.weeklyDrafts) state.weeklyDrafts = {};
+    state.weeklyDrafts[startKey] = { win: w.value, hard: h.value, change: ch.value };
+    saveState();
+    const s = document.getElementById('weeklyDraftStatus');
+    if (s) s.textContent = '✓ Draft saved';
+  }, 350);
 }
 
 function saveWeeklyReview(startKey, endKey) {
@@ -5978,6 +6493,365 @@ function renderSuccessFormulaPage() {
 // ═══════════════════════════════════════════════════════════════════
 // LEGACY DASHBOARD — reframes stats as life-impact, not task-completion
 // ═══════════════════════════════════════════════════════════════════
+// ═══════════════════════════════════════════════════════════════════
+// PROGRESS REPORT — Destiny Blueprint vs. what actually happened, for any
+// date range. Downloads as a PDF (or plain text) so it can be attached to
+// an AI for analysis. Built with a tiny PDF writer — no external libraries,
+// so it works offline.
+// ═══════════════════════════════════════════════════════════════════
+let reportPreset = 'month';
+let reportCustomFrom = '', reportCustomTo = '';
+
+function getReportRange() {
+  const now = new Date(), y = now.getFullYear(), m = now.getMonth();
+  if (reportPreset === 'week')      { const w = getCurrentWeekRange(); return { from: w.start, to: w.end, label: 'This week' }; }
+  if (reportPreset === 'month')     return { from: dateKey(new Date(y, m, 1)),     to: dateKey(new Date(y, m + 1, 0)), label: 'This month' };
+  if (reportPreset === 'lastmonth') return { from: dateKey(new Date(y, m - 1, 1)), to: dateKey(new Date(y, m, 0)),     label: 'Last month' };
+  if (reportPreset === '30')        { const s = new Date(now); s.setDate(s.getDate() - 29); return { from: dateKey(s), to: dateKey(now), label: 'Last 30 days' }; }
+  if (reportPreset === 'year')      return { from: dateKey(new Date(y, 0, 1)),     to: dateKey(new Date(y, 11, 31)),    label: 'This year' };
+  const f = reportCustomFrom || dateKey(new Date(y, m, 1)), t = reportCustomTo || dateKey(now);
+  return f <= t ? { from: f, to: t, label: 'Custom range' } : { from: t, to: f, label: 'Custom range' };
+}
+
+const REPORT_STOP = new Set(['have','will','with','that','this','from','more','been','into','their','what','your','myself','being','them','then','than','when','where','which','also','some','just','very','much','many','make','made','able','want','wants','getting','get','gets','become','doing','done','each','every','about','over','under','such','like','good','well','life','better','know','known','start','started','things','thing','always','would','could','should','really','still','back','time']);
+function reportKeywords(text) {
+  return [...new Set((String(text).toLowerCase().match(/[a-z]{4,}/g) || []).filter(w => !REPORT_STOP.has(w)).map(w => w.replace(/s$/, '')))];
+}
+function splitBlueprintItems(text) {
+  return String(text || '').split(/\n|;|•/).map(s => s.replace(/^[\s\-\*\d\.\)]+/, '').trim()).filter(Boolean);
+}
+
+function buildReportData(r) {
+  const inR = d => !!d && d.slice(0, 10) >= r.from && d.slice(0, 10) <= r.to;
+  const catName = id => (state.categories.find(c => c.id === id) || {}).name || 'Uncategorised';
+  const isBonus = g => g.isWeeklyReviewReward || g.isDestinyBonus || g.isStreakBonus || g.isMilestoneReward || g.isPenalty;
+  const today = todayKey();
+
+  const hist = state.goalHistory.filter(g => inR(g.completedDate));
+  const regular = hist.filter(g => !isBonus(g) && !g.discarded && !g.scheduledId);
+  const schedDone = hist.filter(g => !isBonus(g) && !g.discarded && g.scheduledId);
+  const milestoneRewards = hist.filter(g => g.isMilestoneReward);
+  const discarded = hist.filter(g => g.discarded);
+  const penalties = hist.filter(g => g.isPenalty);
+  const pts = hist.reduce((s, g) => s + goalPoints(g), 0);
+
+  const logDays = Object.keys(state.dailyLog).filter(k => k >= r.from && k <= r.to && state.dailyLog[k] > 0);
+  const actionsLogged = logDays.reduce((s, k) => s + state.dailyLog[k], 0);
+
+  const checkins = Object.keys(state.dailyCheckins).filter(k => k >= r.from && k <= r.to)
+    .map(k => ({ date: k, ...state.dailyCheckins[k] }))
+    .filter(e => e.morning || e.evening || e.verdict).sort((a, b) => a.date.localeCompare(b.date));
+  const verdicts = { full: 0, partial: 0, none: 0, unrated: 0 };
+  checkins.forEach(e => { verdicts[e.verdict || 'unrated']++; });
+
+  const weekly = state.weeklyReviews.filter(w => w.weekStart <= r.to && w.weekEnd >= r.from);
+  const evidence = state.evidenceJournal.filter(e => inR(e.date));
+
+  const levels = [];
+  Object.entries(state.journeys || {}).forEach(([jKey, j]) => {
+    const [catId, sgId] = jKey.split('__');
+    const cat = state.categories.find(c => c.id === catId);
+    const sg = cat && (cat.subgroups || []).find(s => s.id === sgId);
+    (j.levels || []).forEach((lv, i) => { if (inR(lv.completedDate)) levels.push({ cat: cat ? cat.name : '', sg: sg ? sg.name : '', title: lv.title, idx: i + 1 }); });
+  });
+  const flaggedDone = regular.filter(g => g.isMilestone);
+  const manualMs = (state.milestones || []).filter(m => m.isManual && inR(m.completedDate));
+
+  const schedules = (state.scheduledGoals || []).map(sc => {
+    const done = schedDone.filter(g => g.scheduledId === sc.id).length;
+    const cycles = milestoneRewards.filter(g => g.title.includes('🔄') && g.title.includes(sc.title)).length;
+    const dis = discarded.filter(g => g.scheduledId === sc.id).length;
+    const pauses = [...(sc.pausedRanges || []), ...(sc.pausedAt ? [{ from: sc.pausedAt, to: today }] : [])].filter(p => p.from <= r.to && p.to >= r.from);
+    return { title: sc.title, cat: catName(sc.category), every: `${sc.interval} ${sc.unit}`, active: sc.active, done, cycles, dis, pauses, milestoneCount: sc.milestoneCount };
+  });
+
+  const open = state.goals.filter(g => !g.done && !isGoalSuspended(g));
+  const slipped = open.filter(g => g.deadline && g.deadline >= r.from && g.deadline <= r.to && g.deadline < today);
+  const pending = open.filter(g => g.deadline && g.deadline >= r.from && g.deadline <= r.to && g.deadline >= today);
+  const slippedActions = [];
+  open.forEach(g => (g.actions || []).forEach(a => {
+    if (a.recurring && a.occurrences) {
+      const missed = a.occurrences.filter(o => o.date >= r.from && o.date <= r.to && o.date < today && !o.done && !o.discarded).length;
+      if (missed) slippedActions.push({ goal: g.title, text: a.text, missed });
+    } else if (!a.done && a.deadline && a.deadline >= r.from && a.deadline <= r.to && a.deadline < today) {
+      slippedActions.push({ goal: g.title, text: a.text, missed: 1 });
+    }
+  }));
+
+  const activeCats = new Set(hist.filter(g => !isBonus(g) && !g.discarded).map(g => g.category));
+  const quietCats = state.categories.filter(c => !activeCats.has(c.id)).map(c => c.name);
+
+  // Blueprint snapshots saved during the range, and which sections changed vs. the one before
+  const snapsAll = [...state.blueprintHistory].sort((a, b) => a.savedDate.localeCompare(b.savedDate));
+  const snapshots = snapsAll.map((s, i) => ({ s, prev: snapsAll[i - 1] })).filter(x => inR(x.s.savedDate)).map(({ s, prev }) => ({
+    date: s.savedDate.slice(0, 10),
+    changed: prev ? BLUEPRINT_FIELDS.filter(f => (s[f.key] || '').trim() !== (prev[f.key] || '').trim()).map(f => f.label) : BLUEPRINT_FIELDS.filter(f => (s[f.key] || '').trim()).map(f => f.label),
+    first: !prev,
+  }));
+
+  // Blueprint vs activity — keyword hints (the AI makes the real judgement)
+  const pool = [
+    ...regular.map(g => ({ title: g.title, status: `completed ${g.completedDate}` })),
+    ...milestoneRewards.map(g => ({ title: g.title.replace('🏅 ', ''), status: `milestone ${g.completedDate}` })),
+    ...schedules.filter(s => s.done > 0).map(s => ({ title: s.title, status: `scheduled, done ${s.done}x in period` })),
+    ...open.map(g => ({ title: g.title, status: g.deadline ? `NOT done yet, due ${g.deadline}` : 'NOT done yet, no deadline' })),
+  ];
+  const blueprint = BLUEPRINT_FIELDS.map(f => {
+    const text = (f.from === 'bp' ? state.destinyBlueprint[f.key] : state.visionPage[f.key]) || '';
+    const items = splitBlueprintItems(text).map(item => {
+      const k = reportKeywords(item);
+      const need = Math.max(1, Math.ceil(k.length * 0.3));
+      const matches = k.length ? pool.map(p => ({ p, n: reportKeywords(p.title).filter(w => k.includes(w)).length })).filter(x => x.n >= need).sort((a, b) => b.n - a.n).slice(0, 4).map(x => `${x.p.title} (${x.p.status})`) : [];
+      return { item, matches };
+    });
+    return { label: f.label, items };
+  }).filter(b => b.items.length);
+
+  return { r, regular, schedDone, milestoneRewards, levels, flaggedDone, manualMs, discarded, penalties, pts, logDays, actionsLogged, checkins, verdicts,
+           weekly, evidence, schedules, slipped, pending, slippedActions, quietCats, snapshots, blueprint, catName };
+}
+
+function buildReportLines(d) {
+  const L = [];
+  const t = (type, text) => L.push({ type, text });
+  const fmt = k => new Date(k).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+  const clip = (s, n) => { s = String(s || '').replace(/\s+/g, ' ').trim(); return s.length > n ? s.slice(0, n - 1) + '…' : s; };
+
+  t('title', 'Life Goals - Progress Report');
+  t('p', `Period: ${fmt(d.r.from)} to ${fmt(d.r.to)}  (${d.r.label})`);
+  t('p', `Generated: ${fmt(todayKey())}  |  App version ${APP_VERSION}`);
+  t('p', 'Purpose: compare the Destiny Blueprint (what I said I want) against what I actually did in this period, so gaps can be analysed and the strategy adjusted.');
+
+  t('h2', '1. Summary of the period');
+  t('li', `Goals completed: ${d.regular.length}`);
+  t('li', `Scheduled-goal completions: ${d.schedDone.length}`);
+  t('li', `Milestones achieved: ${d.milestoneRewards.length + d.manualMs.length}`);
+  t('li', `Net points earned: ${d.pts}`);
+  t('li', `Active days: ${d.logDays.length}  |  Actions logged: ${d.actionsLogged}`);
+  t('li', `Daily check-ins: ${d.checkins.length}  (followed fully: ${d.verdicts.full}, partly: ${d.verdicts.partial}, not at all: ${d.verdicts.none}, not rated: ${d.verdicts.unrated})`);
+  t('li', `Weekly reviews written: ${d.weekly.length}`);
+  t('li', `Goals that slipped past deadline: ${d.slipped.length + d.slippedActions.length}  |  Dismissed after missing: ${d.discarded.length}  |  Dismissal penalties: ${d.penalties.length}`);
+
+  t('h2', '2. Destiny Blueprint vs. what happened');
+  t('p', 'Each blueprint item is followed by goals in the app that look related (matched by keywords - treat as hints, not proof). "No matching goal found" can mean the item has no goal attached, or is worded differently.');
+  if (!d.blueprint.length) t('p', 'The Destiny Blueprint is empty.');
+  d.blueprint.forEach(b => {
+    t('h3', b.label);
+    b.items.forEach(it => {
+      t('li', it.item);
+      if (it.matches.length) it.matches.forEach(m => t('li2', m)); else t('li2', 'No matching goal found');
+    });
+  });
+  if (d.snapshots.length) {
+    t('h3', 'Blueprint snapshots saved in this period');
+    d.snapshots.forEach(s => t('li', `${fmt(s.date)}: ${s.first ? 'first snapshot - ' : 'changed: '}${s.changed.length ? s.changed.join(', ') : 'nothing changed'}`));
+  }
+
+  t('h2', '3. Goals completed');
+  if (!d.regular.length) t('p', 'None in this period.');
+  const byCat = {};
+  d.regular.forEach(g => { (byCat[d.catName(g.category)] = byCat[d.catName(g.category)] || []).push(g); });
+  Object.keys(byCat).sort().forEach(cn => {
+    t('h3', `${cn} (${byCat[cn].length})`);
+    byCat[cn].sort((a, b) => a.completedDate.localeCompare(b.completedDate)).forEach(g => t('li', `${g.title}  [${fmt(g.completedDate)}]`));
+  });
+
+  t('h2', '4. Milestones');
+  const ms = [...d.milestoneRewards.map(g => g.title.replace('🏅 ', '') + `  [${fmt(g.completedDate)}]`),
+              ...d.levels.map(l => `Journey level: ${l.sg ? l.sg + ' - ' : ''}Level ${l.idx} ${l.title} (${l.cat})`),
+              ...d.flaggedDone.map(g => `Milestone goal: ${g.title}  [${fmt(g.completedDate)}]`),
+              ...d.manualMs.map(m => `Recorded: ${m.title}${m.note ? ' - ' + clip(m.note, 160) : ''}`)];
+  if (!ms.length) t('p', 'None in this period.'); else [...new Set(ms)].forEach(x => t('li', x));
+
+  t('h2', '5. Scheduled goals');
+  if (!d.schedules.length) t('p', 'No scheduled goals set up.');
+  d.schedules.forEach(s => {
+    let line = `${s.title} (${s.cat}, every ${s.every}): done ${s.done}x`;
+    if (s.milestoneCount) line += `, milestone every ${s.milestoneCount} (reached ${s.cycles}x)`;
+    if (s.dis) line += `, dismissed ${s.dis}x`;
+    if (!s.active) line += ', CURRENTLY PAUSED';
+    t('li', line);
+    s.pauses.forEach(p => t('li2', `Paused ${fmt(p.from)} to ${fmt(p.to)} (not counted)`));
+  });
+
+  t('h2', '6. What was not achieved');
+  if (!d.slipped.length && !d.slippedActions.length && !d.pending.length && !d.discarded.length && !d.penalties.length) t('p', 'Nothing slipped in this period.');
+  if (d.slipped.length) { t('h3', 'Past deadline and still not done'); d.slipped.forEach(g => t('li', `${g.title} - due ${fmt(g.deadline)} (${d.catName(g.category)})`)); }
+  if (d.slippedActions.length) { t('h3', 'Actions missed'); d.slippedActions.forEach(a => t('li', `${a.text} (${a.goal})${a.missed > 1 ? ` - missed ${a.missed}x` : ''}`)); }
+  if (d.pending.length) { t('h3', 'Due in this period, not done yet'); d.pending.forEach(g => t('li', `${g.title} - due ${fmt(g.deadline)} (${d.catName(g.category)})`)); }
+  if (d.discarded.length) { t('h3', 'Dismissed after missing the deadline'); d.discarded.forEach(g => t('li', g.title.replace('[Discarded] ', ''))); }
+  if (d.penalties.length) t('li', `Dismissal penalties incurred: ${d.penalties.length} (${d.penalties.reduce((s, g) => s + Math.abs(g.points || 0), 0)} points lost)`);
+  if (d.quietCats.length) t('li', `Categories with no completed goals in this period: ${d.quietCats.join(', ')}`);
+
+  t('h2', '7. Daily intentions vs. outcome');
+  if (!d.checkins.length) t('p', 'No daily check-ins in this period.');
+  const vl = { full: 'FOLLOWED FULLY', partial: 'FOLLOWED PARTLY', none: 'NOT FOLLOWED' };
+  d.checkins.slice(-150).forEach(e => {
+    t('h3', `${fmt(e.date)} - ${vl[e.verdict] || 'not rated'}`);
+    if (e.morning) t('li', `Intention: ${clip(e.morning, 320)}`);
+    if (e.evening) t('li', `What happened: ${clip(e.evening, 320)}`);
+  });
+
+  t('h2', '8. Weekly reviews');
+  if (!d.weekly.length) t('p', 'No weekly reviews in this period.');
+  d.weekly.forEach(w => {
+    t('h3', `Week of ${fmt(w.weekStart)} - ${w.completedCount} goals, ${w.pointsEarned} pts`);
+    if (w.win) t('li', `Win: ${clip(w.win, 400)}`);
+    if (w.hard) t('li', `Hardest: ${clip(w.hard, 400)}`);
+    if (w.change) t('li', `Change next time: ${clip(w.change, 400)}`);
+  });
+
+  if (d.evidence.length) {
+    t('h2', '9. Evidence journal');
+    d.evidence.slice(-60).forEach(e => t('li', `${fmt(e.date)}: ${clip(e.text, 300)}`));
+  }
+  return L;
+}
+
+function reportToText(lines) {
+  return lines.map(l => {
+    if (l.type === 'title') return `# ${l.text}\n`;
+    if (l.type === 'h2') return `\n## ${l.text}`;
+    if (l.type === 'h3') return `\n### ${l.text}`;
+    if (l.type === 'li') return `- ${l.text}`;
+    if (l.type === 'li2') return `    - ${l.text}`;
+    return l.text;
+  }).join('\n');
+}
+
+// ── Minimal PDF writer (A4, Helvetica, auto page breaks + page numbers) ──
+function pdfSanitize(s) {
+  return String(s)
+    .replace(/[\u2018\u2019]/g, "'").replace(/[\u201C\u201D]/g, '"').replace(/[\u2013\u2014]/g, '-')
+    .replace(/\u2026/g, '...').replace(/[\u2022\u25CF]/g, '-').replace(/\u2192/g, '->').replace(/\u2265/g, '>=')
+    .replace(/[^\x20-\x7E\xA0-\xFF]/g, '').replace(/ {2,}/g, ' ').trim();
+}
+function pdfEsc(s) { return s.replace(/\\/g, '\\\\').replace(/\(/g, '\\(').replace(/\)/g, '\\)'); }
+function pdfWrap(text, maxChars) {
+  const out = []; let line = '';
+  text.split(' ').forEach(w => {
+    while (w.length > maxChars) { if (line) { out.push(line); line = ''; } out.push(w.slice(0, maxChars)); w = w.slice(maxChars); }
+    if (!line) line = w; else if ((line + ' ' + w).length <= maxChars) line += ' ' + w; else { out.push(line); line = w; }
+  });
+  if (line) out.push(line);
+  return out.length ? out : [''];
+}
+function reportToPDF(lines, footerTitle) {
+  const W = 595, H = 842, M = 48, maxW = W - 2 * M;
+  const sty = {
+    title: { s: 20, b: 1, lh: 1.3, sp: 0 }, h2: { s: 13, b: 1, lh: 1.35, sp: 14, keep: 1 }, h3: { s: 10.5, b: 1, lh: 1.35, sp: 7, keep: 1 },
+    p: { s: 9.5, b: 0, lh: 1.4, sp: 3 }, li: { s: 9.5, b: 0, lh: 1.4, sp: 1, ind: 10, bullet: 1 }, li2: { s: 9, b: 0, lh: 1.35, sp: 0, ind: 26, bullet: 1 },
+  };
+  const pages = [[]]; let y = H - M;
+  const newPage = () => { pages.push([]); y = H - M; };
+  lines.forEach(Ln => {
+    const st = sty[Ln.type] || sty.p;
+    const text = pdfSanitize(Ln.text);
+    if (!text) return;
+    if (st.keep && y < M + 80) newPage();
+    if (y < H - M) y -= st.sp;
+    const cw = st.s * (st.b ? 0.58 : 0.53), ind = st.ind || 0;
+    const wrapped = pdfWrap((st.bullet ? '- ' : '') + text, Math.max(12, Math.floor((maxW - ind) / cw)));
+    wrapped.forEach((ln, i) => {
+      const lh = st.s * st.lh;
+      if (y - lh < M + 16) newPage();
+      y -= lh;
+      pages[pages.length - 1].push({ x: M + ind + (i > 0 && st.bullet ? cw * 2 : 0), y, s: st.s, b: st.b, t: ln });
+    });
+  });
+
+  const objs = [];
+  objs[1] = '<< /Type /Catalog /Pages 2 0 R >>';
+  objs[3] = '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>';
+  objs[4] = '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>';
+  let n = 5; const kids = [];
+  pages.forEach((ops, pi) => {
+    let stream = '';
+    ops.forEach(o => { stream += `BT /F${o.b ? 2 : 1} ${o.s} Tf ${o.x.toFixed(2)} ${o.y.toFixed(2)} Td (${pdfEsc(o.t)}) Tj ET\n`; });
+    stream += `BT /F1 8 Tf ${M} 28 Td (${pdfEsc(pdfSanitize(`Page ${pi + 1} of ${pages.length}  -  ${footerTitle}`))}) Tj ET\n`;
+    const pageObj = n++, contObj = n++;
+    objs[pageObj] = `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${contObj} 0 R >>`;
+    objs[contObj] = `<< /Length ${stream.length} >>\nstream\n${stream}endstream`;
+    kids.push(`${pageObj} 0 R`);
+  });
+  objs[2] = `<< /Type /Pages /Kids [${kids.join(' ')}] /Count ${kids.length} >>`;
+
+  let out = '%PDF-1.4\n'; const offs = [];
+  for (let i = 1; i < n; i++) { offs[i] = out.length; out += `${i} 0 obj\n${objs[i]}\nendobj\n`; }
+  const xref = out.length;
+  out += `xref\n0 ${n}\n0000000000 65535 f \n`;
+  for (let i = 1; i < n; i++) out += String(offs[i]).padStart(10, '0') + ' 00000 n \n';
+  out += `trailer\n<< /Size ${n} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`;
+  const bytes = new Uint8Array(out.length);
+  for (let i = 0; i < out.length; i++) bytes[i] = out.charCodeAt(i) & 255;
+  return bytes;
+}
+
+function downloadReportFile(data, filename, mime) {
+  const blob = new Blob([data], { type: mime });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+function downloadReport(kind) {
+  const r = getReportRange();
+  const d = buildReportData(r);
+  const lines = buildReportLines(d);
+  const base = `life-goals-report_${r.from}_to_${r.to}`;
+  if (kind === 'pdf') downloadReportFile(reportToPDF(lines, `${r.from} to ${r.to}`), base + '.pdf', 'application/pdf');
+  else downloadReportFile(reportToText(lines), base + '.txt', 'text/plain');
+  showToast(kind === 'pdf' ? '✓ PDF downloaded' : '✓ Text file downloaded');
+}
+
+function setReportPreset(p) { reportPreset = p; renderMain(); }
+function setReportCustom() {
+  reportCustomFrom = document.getElementById('rp-from').value;
+  reportCustomTo = document.getElementById('rp-to').value;
+  reportPreset = 'custom';
+  renderMain();
+}
+
+function renderReportPage() {
+  const r = getReportRange();
+  const d = buildReportData(r);
+  const fmt = k => new Date(k).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+  const presets = [['week', 'This week'], ['month', 'This month'], ['lastmonth', 'Last month'], ['30', 'Last 30 days'], ['year', 'This year'], ['custom', 'Custom']];
+  const filledBp = d.blueprint.reduce((s, b) => s + b.items.length, 0);
+  const unmatched = d.blueprint.reduce((s, b) => s + b.items.filter(i => !i.matches.length).length, 0);
+
+  let html = `<div class="heatmap-title" style="margin-bottom:4px">📄 Progress Report</div>
+  <div class="heatmap-sub" style="margin-bottom:14px">Your Destiny Blueprint set against what you actually did — pick a period, download it, and attach it to an AI to analyse what's working and what to re-strategise.</div>
+
+  <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px">
+    ${presets.map(([id, label]) => `<div class="cat-pill ${reportPreset === id ? 'active' : ''}" onclick="${id === 'custom' ? `reportPreset='custom';renderMain()` : `setReportPreset('${id}')`}">${label}</div>`).join('')}
+  </div>`;
+
+  if (reportPreset === 'custom') {
+    html += `<div class="field-row" style="margin-bottom:12px">
+      <div><div class="field-label">From</div><input class="field-input" type="date" id="rp-from" value="${r.from}" onchange="setReportCustom()"></div>
+      <div><div class="field-label">To</div><input class="field-input" type="date" id="rp-to" value="${r.to}" onchange="setReportCustom()"></div>
+    </div>`;
+  }
+
+  html += `<div class="ask-claude-panel" style="margin-bottom:14px">
+    <div class="ask-claude-title">${r.label}: ${fmt(r.from)} – ${fmt(r.to)}</div>
+    <div class="ask-claude-desc">
+      <b>${d.regular.length}</b> goals completed · <b>${d.schedDone.length}</b> scheduled completions · <b>${d.milestoneRewards.length + d.manualMs.length}</b> milestones<br>
+      <b>${d.checkins.length}</b> daily check-ins · <b>${d.weekly.length}</b> weekly reviews · <b>${d.slipped.length + d.slippedActions.length}</b> slipped<br>
+      <b>${filledBp}</b> Blueprint items checked${unmatched ? ` — <b>${unmatched}</b> have no matching goal` : ''}
+    </div>
+  </div>
+
+  <button class="btn btn-primary" style="width:100%;margin-bottom:10px" onclick="downloadReport('pdf')">⬇ Download PDF</button>
+  <button class="btn btn-ghost" style="width:100%;margin-bottom:16px" onclick="downloadReport('txt')">⬇ Download as text (.txt)</button>
+
+  <div class="heatmap-sub">The report includes: summary · Blueprint items with the goals that look related · goals completed (by category) · milestones · scheduled goals (including paused periods) · what was missed or dismissed · daily intentions vs. how you rated each day · weekly reviews · evidence journal. Text works best if the AI tool can't read PDFs.</div>`;
+  return html;
+}
+
 function renderLegacyDashboardPage() {
   const totalGoals = state.goalHistory.length;
   const totalActions = Object.values(state.dailyLog).reduce((s,v)=>s+v,0);
@@ -6150,11 +7024,15 @@ function openRecurModal(goalId, actionId = null) {
   if (existing) {
     document.getElementById('rc-text').value = existing.text;
     document.getElementById('rc-points').value = existing.points;
+    document.getElementById('rc-time').value = existing.time || '';
+    document.getElementById('rc-time-end').value = existing.endTime || '';
     document.getElementById('rc-pattern').value = 'custom'; // editing always shows exact existing dates as custom, safest for not losing done-state
     recurCustomDates = existing.occurrences.map(o => o.date);
   } else {
     document.getElementById('rc-text').value = '';
     document.getElementById('rc-points').value = 5;
+    document.getElementById('rc-time').value = '';
+    document.getElementById('rc-time-end').value = '';
     document.getElementById('rc-pattern').value = 'daily';
     document.getElementById('rc-start').value = todayKey();
     const endDefault = new Date(); endDefault.setDate(endDefault.getDate() + 29);
@@ -6219,6 +7097,8 @@ function generateDatesFromPattern() {
 function saveRecurringAction() {
   const text = document.getElementById('rc-text').value.trim();
   if (!text) { showToast('Please enter an action name'); return; }
+  const rcFrom = document.getElementById('rc-time').value, rcTo = document.getElementById('rc-time-end').value;
+  if (timesInvalid(rcFrom, rcTo)) return;
   const points = parseInt(document.getElementById('rc-points').value) || 0;
   const dates = generateDatesFromPattern();
   if (!dates.length) { showToast('Please set valid dates'); return; }
@@ -6231,6 +7111,7 @@ function saveRecurringAction() {
     if (existing) {
       existing.text = text;
       existing.points = points;
+      existing.time = rcFrom; existing.endTime = rcTo;
       // Preserve done-state for dates that still exist; add new dates as undone; drop removed dates
       const oldByDate = {};
       existing.occurrences.forEach(o => { oldByDate[o.date] = o.done; });
@@ -6250,6 +7131,7 @@ function saveRecurringAction() {
     uid: newUID(),
     text,
     points,
+    time: rcFrom, endTime: rcTo,
     recurring: true,
     occurrences: dates.map(d => ({ date: d, done: false })),
     done: false, // overall completion tracked via occurrences
@@ -6624,6 +7506,7 @@ function renderSettingsPage() {
     <div class="ask-claude-title">📤 Export — Save a Backup</div>
     <div class="ask-claude-desc">Downloads a single JSON file with EVERYTHING: goals, actions, history, points, rewards, vision page, journal, future goals. Do this regularly, and always before switching devices or clearing browser data.</div>
     <button class="btn btn-primary" style="width:100%" onclick="exportData()">⬇ Export My Data Now</button>
+    ${renderRemindersSettings()}
     <div class="heatmap-title" style="margin:18px 0 8px">🔄 App Updates</div>
     <div class="heatmap-sub" style="margin-bottom:10px">Currently on version <b>${APP_VERSION}</b>. When you push new code to GitHub, open the app and it will detect the update automatically. Or force-check here:</div>
     <button class="btn btn-ghost" style="width:100%" onclick="checkForUpdate()">Check for update now</button>
@@ -7289,6 +8172,10 @@ function mergeIncomingData(incoming) {
       if (!state.streakRecordLog.includes(d)) state.streakRecordLog.push(d);
     });
   }
+  if (incoming.weeklyDrafts) {
+    if (!state.weeklyDrafts) state.weeklyDrafts = {};
+    Object.entries(incoming.weeklyDrafts).forEach(([wk, dr]) => { if (!state.weeklyDrafts[wk]) state.weeklyDrafts[wk] = dr; });
+  }
   if (incoming.dismissalLog) {
     if (!state.dismissalLog) state.dismissalLog = {};
     Object.entries(incoming.dismissalLog).forEach(([key, count]) => {
@@ -7361,6 +8248,11 @@ if (_justUpdatedCode) {
 
 // Show affirmation popup once per day, after a short delay so the app renders first
 setTimeout(() => maybeShowAffirmation(), 600);
+
+// Reminders: check every 30s while the app is running, and the moment it returns to the foreground
+setInterval(checkReminders, 30000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) checkReminders(); });
+setTimeout(checkReminders, 1500);
 
 // ── UPDATE DETECTION ──
 // Our service worker calls self.skipWaiting() immediately on install, so it
